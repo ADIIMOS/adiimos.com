@@ -37,72 +37,115 @@
   </script>
 
   <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
     .grid-pattern {
       background-size: 40px 40px;
       background-image:
         linear-gradient(to right, rgba(17, 19, 23, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(17, 19, 23, 0.04) 1px, transparent 1px);
     }
+
+    /* GPU-accelerated scroll reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate3d(0, 20px, 0);
+      will-change: transform, opacity;
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
     }
+
+    /* Seamless 120fps marquee using translate3d */
     @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
     .marquee-track {
       display: flex;
       width: max-content;
+      will-change: transform;
+      backface-visibility: hidden;
       animation: marqueeScroll 32s linear infinite;
     }
     .marquee-wrap:hover .marquee-track {
       animation-play-state: paused;
     }
+
+    /* Active nav underline (GPU scaleX instead of width) */
     .nav-link { position: relative; }
     .nav-link::after {
       content: '';
       position: absolute;
       left: 0;
       bottom: -4px;
-      width: 0;
+      width: 100%;
       height: 1.5px;
       background-color: #111317;
-      transition: width 0.25s ease;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .nav-link.active, .nav-link:hover { color: #111317; }
-    .nav-link.active::after, .nav-link:hover::after { width: 100%; }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+
+    /* Smooth accordion */
     .faq-content {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s ease;
+      transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .faq-item[data-open="true"] .faq-content { grid-template-rows: 1fr; }
     .faq-inner { overflow: hidden; }
-    .faq-icon { transition: transform 0.25s ease; }
+    .faq-icon {
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
     .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); }
+
+    /* GPU-accelerated modal transitions */
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      will-change: opacity;
+      transition: opacity 0.22s ease;
     }
     .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-panel {
-      transform: translateY(16px) scale(0.98);
+      transform: translate3d(0, 16px, 0) scale(0.98);
+      will-change: transform;
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .modal-backdrop.open .modal-panel { transform: translateY(0) scale(1); }
+    .modal-backdrop.open .modal-panel { transform: translate3d(0, 0, 0) scale(1); }
+
+    /* Toast notification */
     .toast {
-      transform: translateY(120%);
+      transform: translate3d(0, 120%, 0);
       opacity: 0;
+      will-change: transform, opacity;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     }
-    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.show { transform: translate3d(0, 0, 0); opacity: 1; }
+
+    /* Respect reduced motion settings */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track { animation: none; }
+      .reveal, .modal-panel, .modal-backdrop, .toast {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-white text-obsidian font-sans antialiased selection:bg-obsidian selection:text-white">
@@ -1329,26 +1372,33 @@
         showToast('Brief validated & ready to send!');
       });
 
+      // 120fps rAF-throttled passive scroll handler
       const header = document.getElementById('site-header');
       const backToTop = document.getElementById('back-to-top');
       const navLinks = document.querySelectorAll('.nav-link');
       const sectionIds = ['divisions', 'capabilities', 'portfolio', 'process', 'standards', 'insights', 'faq'];
 
+      let scrollTicking = false;
       window.addEventListener('scroll', () => {
-        const y = window.scrollY;
-        header.classList.toggle('shadow-sm', y > 16);
-        const showTop = y > 500;
-        backToTop.classList.toggle('opacity-0', !showTop);
-        backToTop.classList.toggle('pointer-events-none', !showTop);
-        backToTop.classList.toggle('translate-y-3', !showTop);
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const y = window.scrollY;
+          header.classList.toggle('shadow-sm', y > 16);
+          const showTop = y > 500;
+          backToTop.classList.toggle('opacity-0', !showTop);
+          backToTop.classList.toggle('pointer-events-none', !showTop);
+          backToTop.classList.toggle('translate-y-3', !showTop);
 
-        let current = '';
-        sectionIds.forEach(id => {
-          const el = document.getElementById(id);
-          if (el && y >= el.offsetTop - 140) current = id;
+          let current = '';
+          for (let i = 0; i < sectionIds.length; i++) {
+            const el = document.getElementById(sectionIds[i]);
+            if (el && y >= el.offsetTop - 140) current = sectionIds[i];
+          }
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${current}`));
+          scrollTicking = false;
         });
-        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${current}`));
-      });
+      }, { passive: true });
 
       backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
