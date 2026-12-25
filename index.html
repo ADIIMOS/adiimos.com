@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ADIIMOS — Engineering &amp; Entertainment Group</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <meta name="description" content="ADIIMOS Engineering & Entertainment Group — Industrial systems, custom software, thermal-stress FEA, brand identity, stagecraft, and digital media. Oran, Algeria · Worldwide." />
   <meta property="og:title" content="ADIIMOS — Engineering & Entertainment Group" />
   <meta property="og:description" content="Precision engineering meets bold entertainment. Explore ADIIMOS Engineering & Entertainment divisions, case studies, capabilities, and insights." />
@@ -34,15 +36,12 @@
   </script>
 
   <style>
-    /* Subtle architectural grid background */
     .grid-pattern {
       background-size: 40px 40px;
       background-image:
         linear-gradient(to right, rgba(17, 19, 23, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(17, 19, 23, 0.04) 1px, transparent 1px);
     }
-
-    /* Smooth scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(20px);
@@ -52,8 +51,6 @@
       opacity: 1;
       transform: translateY(0);
     }
-
-    /* Seamless marquee ticker */
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -66,11 +63,7 @@
     .marquee-wrap:hover .marquee-track {
       animation-play-state: paused;
     }
-
-    /* Active nav underline */
-    .nav-link {
-      position: relative;
-    }
+    .nav-link { position: relative; }
     .nav-link::after {
       content: '';
       position: absolute;
@@ -81,56 +74,34 @@
       background-color: #111317;
       transition: width 0.25s ease;
     }
-    .nav-link.active,
-    .nav-link:hover {
-      color: #111317;
-    }
-    .nav-link.active::after,
-    .nav-link:hover::after {
-      width: 100%;
-    }
-
-    /* Smooth accordion */
+    .nav-link.active, .nav-link:hover { color: #111317; }
+    .nav-link.active::after, .nav-link:hover::after { width: 100%; }
     .faq-content {
       display: grid;
       grid-template-rows: 0fr;
       transition: grid-template-rows 0.3s ease;
     }
-    .faq-item[data-open="true"] .faq-content {
-      grid-template-rows: 1fr;
-    }
+    .faq-item[data-open="true"] .faq-content { grid-template-rows: 1fr; }
     .faq-inner { overflow: hidden; }
     .faq-icon { transition: transform 0.25s ease; }
     .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); }
-
-    /* Modal transitions */
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-panel {
       transform: translateY(16px) scale(0.98);
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .modal-backdrop.open .modal-panel {
-      transform: translateY(0) scale(1);
-    }
-
-    /* Toast notification */
+    .modal-backdrop.open .modal-panel { transform: translateY(0) scale(1); }
     .toast {
       transform: translateY(120%);
       opacity: 0;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     }
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
+    .toast.show { transform: translateY(0); opacity: 1; }
   </style>
 </head>
 <body class="bg-white text-obsidian font-sans antialiased selection:bg-obsidian selection:text-white">
@@ -138,7 +109,6 @@
   <!-- Sticky Glassmorphic Header -->
   <header id="site-header" class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-zinc-200/80 transition-shadow duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo (Optional logo.png + crisp inline SVG fallback) -->
       <a href="#top" class="flex items-center gap-3 group focus:outline-none">
         <img src="logo.png" alt="ADIIMOS" class="h-8 w-auto object-contain hidden"
           onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
@@ -153,7 +123,6 @@
         </div>
       </a>
 
-      <!-- Desktop Navigation -->
       <nav class="hidden xl:flex items-center gap-6 text-[13px] font-medium text-zinc-500" aria-label="Primary navigation">
         <a href="#divisions" class="nav-link transition-colors" data-i18n="nav.divisions">Divisions</a>
         <a href="#capabilities" class="nav-link transition-colors" data-i18n="nav.capabilities">Capabilities</a>
@@ -164,9 +133,7 @@
         <a href="#faq" class="nav-link transition-colors" data-i18n="nav.faq">FAQ</a>
       </nav>
 
-      <!-- Right Actions -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- EN / FR Language Switcher -->
         <div class="inline-flex items-center rounded-full border border-zinc-200 bg-mist p-0.5 text-xs font-semibold" role="group" aria-label="Language switcher">
           <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full bg-obsidian text-white transition">EN</button>
           <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1 rounded-full text-zinc-600 hover:text-obsidian transition">FR</button>
@@ -176,7 +143,6 @@
           Contact
         </a>
 
-        <!-- Mobile Slide-Out Menu Toggle -->
         <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="xl:hidden p-2 rounded-lg text-zinc-700 hover:bg-mist transition">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -248,7 +214,7 @@
           </div>
         </div>
 
-        <!-- Architectural Brand Showcase Card -->
+        <!-- Architectural Brand Showcase Card (uses logo.png) -->
         <div class="lg:col-span-5 reveal visible">
           <div class="aspect-[4/5] max-w-md mx-auto rounded-3xl bg-mist border border-zinc-200 flex flex-col items-center justify-center p-10 text-center relative overflow-hidden shadow-sm">
             <div class="absolute -bottom-20 -left-20 w-56 h-56 rotate-45 bg-obsidian"></div>
@@ -261,10 +227,7 @@
             </div>
 
             <div class="relative z-10 flex flex-col items-center">
-              <svg class="w-32 h-32 text-obsidian drop-shadow-sm mb-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ADIIMOS Monogram">
-                <path d="M32 6L7 54H19L32 28L40 44H29L25 54H57L32 6Z" fill="currentColor" />
-                <path d="M29 44H46L51 54H25L29 44Z" fill="#1C2128" />
-              </svg>
+              <img src="logo.png" alt="ADIIMOS Engineering &amp; Entertainment logo" class="w-40 h-40 object-contain mb-6 drop-shadow-sm" />
               <div class="text-4xl font-extrabold tracking-[0.2em] text-obsidian">ADIIMOS</div>
               <div class="text-[11px] font-semibold tracking-[0.28em] text-zinc-500 mt-2" data-i18n="hero.cardTag">
                 ENGINEERING &amp; ENTERTAINMENT
@@ -329,7 +292,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-8">
-        <!-- 01 / ADIIMOS Engineering -->
         <article class="reveal p-8 sm:p-10 rounded-3xl border border-zinc-200 bg-white hover:border-obsidian transition-all duration-300 flex flex-col justify-between shadow-sm">
           <div>
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">
@@ -356,7 +318,6 @@
           </div>
         </article>
 
-        <!-- 02 / ADIIMOS Entertainment -->
         <article class="reveal p-8 sm:p-10 rounded-3xl border border-obsidian bg-obsidian text-white flex flex-col justify-between shadow-sm">
           <div>
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">
@@ -385,7 +346,7 @@
       </div>
     </section>
 
-    <!-- Capabilities Matrix (6 Detailed Cards) -->
+    <!-- Capabilities Matrix -->
     <section id="capabilities" class="py-24 bg-mist border-y border-zinc-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-14 reveal">
@@ -507,7 +468,6 @@
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="port.title">Selected engineering &amp; creative work</h2>
         </div>
 
-        <!-- Category Filter Pills -->
         <div class="flex flex-wrap gap-2" id="filter-tabs" role="tablist" aria-label="Filter case studies">
           <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-white transition" data-i18n="port.all">All (6)</button>
           <button type="button" data-filter="engineering" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-300 text-zinc-700 hover:border-obsidian transition" data-i18n="port.eng">Engineering</button>
@@ -593,7 +553,7 @@
       </div>
     </section>
 
-    <!-- Insights / News Section with Modal Reader -->
+    <!-- Insights / News Section -->
     <section id="insights" class="py-24 bg-mist border-y border-zinc-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
@@ -668,7 +628,6 @@
     <!-- Contact + Interactive Project Brief Builder -->
     <section id="contact" class="py-24 bg-mist border-t border-zinc-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
-        <!-- Left Info + Quick Brief Builder -->
         <div class="lg:col-span-5 space-y-6 reveal">
           <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500" data-i18n="contact.eyebrow">Contact &amp; Brief Builder</p>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="contact.title">Start a project with ADIIMOS.</h2>
@@ -676,7 +635,6 @@
             Select your scope using the quick brief builder to auto-estimate timeline and pre-fill your message, or write directly to contact@adiimos.com.
           </p>
 
-          <!-- Direct Info Cards -->
           <div class="space-y-3">
             <a href="mailto:contact@adiimos.com" class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition group">
               <div class="w-10 h-10 rounded-xl bg-mist flex items-center justify-center text-obsidian group-hover:bg-obsidian group-hover:text-white transition">
@@ -699,7 +657,6 @@
             </div>
           </div>
 
-          <!-- Interactive Project Estimator / Brief Builder -->
           <div class="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-bold uppercase tracking-wider text-obsidian" data-i18n="est.title">Quick Project Brief Builder</h3>
@@ -719,7 +676,6 @@
           </div>
         </div>
 
-        <!-- Right Validated Form -->
         <div class="lg:col-span-7 reveal">
           <form id="contact-form" novalidate class="p-6 sm:p-9 rounded-3xl bg-white border border-zinc-200 shadow-sm space-y-5">
             <div class="grid sm:grid-cols-2 gap-4">
@@ -784,15 +740,12 @@
     </section>
   </main>
 
-  <!-- Full Multi-Column Corporate Footer -->
+  <!-- Full Multi-Column Corporate Footer (uses logo.png) -->
   <footer class="border-t border-zinc-200 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
       <div class="space-y-4">
         <div class="flex items-center gap-2.5">
-          <svg class="w-7 h-7 text-obsidian" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M32 6L7 54H19L32 28L40 44H29L25 54H57L32 6Z" fill="currentColor" />
-            <path d="M29 44H46L51 54H25L29 44Z" fill="#1C2128" />
-          </svg>
+          <img src="logo.png" alt="ADIIMOS" class="h-7 w-auto object-contain" />
           <span class="font-extrabold tracking-[0.2em] text-base">ADIIMOS</span>
         </div>
         <p class="text-sm text-zinc-500 leading-relaxed" data-i18n="footer.desc">
@@ -918,7 +871,6 @@
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('year').textContent = new Date().getFullYear();
 
-      // Toast helper
       const toastEl = document.getElementById('toast');
       let toastTimer;
       function showToast(msg) {
@@ -928,7 +880,6 @@
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
       }
 
-      // 1. i18n EN / FR
       const i18n = {
         en: {
           'brand.sub': 'GROUP',
@@ -1042,7 +993,6 @@
         });
       });
 
-      // 2. Portfolio Data
       const projects = [
         {
           id: 'shift-app',
@@ -1171,7 +1121,6 @@
       document.querySelectorAll('[data-jump-filter]').forEach(l => l.addEventListener('click', () => setFilter(l.dataset.jumpFilter)));
       renderProjects('all');
 
-      // 3. Insights Data
       const insights = [
         {
           id: 'ins-1',
@@ -1227,7 +1176,6 @@
         });
       });
 
-      // 4. Division Spec Modals
       const divisions = {
         engineering: {
           eyebrow: 'Division 01 · ADIIMOS Group',
@@ -1291,7 +1239,6 @@
       document.getElementById('pm-inquire-btn').addEventListener('click', () => routeToContact(modalDiv));
       document.getElementById('dm-inquire-btn').addEventListener('click', () => routeToContact(modalDiv));
 
-      // 5. Process Timeline
       const phaseNotes = [
         'Technical brief, feasibility matrix, timeline breakdown, and success metrics.',
         'System blueprint, UI wireframes, CAD concept, or modular stage layout deck.',
@@ -1314,7 +1261,6 @@
         });
       });
 
-      // 6. FAQ Accordion
       document.querySelectorAll('.faq-toggle').forEach(t => {
         t.addEventListener('click', () => {
           const item = t.closest('.faq-item');
@@ -1324,7 +1270,6 @@
         });
       });
 
-      // 7. Mobile Drawer
       const drawer = document.getElementById('mobile-drawer');
       document.getElementById('mobile-menu-btn').addEventListener('click', () => { drawer.classList.remove('hidden'); document.body.style.overflow = 'hidden'; });
       const closeDrawer = () => { drawer.classList.add('hidden'); document.body.style.overflow = ''; };
@@ -1332,7 +1277,6 @@
       document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
       document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', closeDrawer));
 
-      // 8. Project Brief Builder / Estimator
       const selectedScopes = new Map();
       const estTimeline = document.getElementById('est-timeline');
       document.querySelectorAll('.est-chip').forEach(chip => {
@@ -1365,7 +1309,6 @@
         document.getElementById('cf-name').focus();
       });
 
-      // 9. Contact Form Validation + mailto: Fallback
       document.getElementById('contact-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const err = document.getElementById('form-error');
@@ -1391,7 +1334,6 @@
         showToast('Brief validated & ready to send!');
       });
 
-      // 10. Scroll Reveal, Active Nav, Back to Top & KPI Counters
       const header = document.getElementById('site-header');
       const backToTop = document.getElementById('back-to-top');
       const navLinks = document.querySelectorAll('.nav-link');
