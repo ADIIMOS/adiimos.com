@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ADIIMOS — Engineering & Entertainment Group</title>
-  <meta name="description" content="ADIIMOS Engineering & Entertainment Group — Industrial systems, custom software, automation, and creative media & live experiences." />
+  <title>ADIIMOS — Engineering &amp; Entertainment Group</title>
+  <meta name="description" content="ADIIMOS Engineering & Entertainment Group — Industrial systems, custom software, thermal-stress FEA, brand identity, stagecraft, and digital media. Oran, Algeria · Worldwide." />
+  <meta property="og:title" content="ADIIMOS — Engineering & Entertainment Group" />
+  <meta property="og:description" content="Precision engineering meets bold entertainment. Explore ADIIMOS Engineering & Entertainment divisions, case studies, capabilities, and insights." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://adiimos.com" />
+
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       theme: {
@@ -16,471 +25,1419 @@
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
             obsidian: '#111317',
-            slateink: '#1E232B',
+            slateink: '#1C2128',
             mist: '#F5F6F8',
           }
         }
       }
-    }
+    };
   </script>
-</head>
-<body class="bg-white text-obsidian antialiased selection:bg-obsidian selection:text-white">
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-zinc-200/80">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <img
-          src="logo.png"
-          alt="ADIIMOS logo"
-          class="h-9 w-auto object-contain"
-          onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
-        />
-        <span id="logo-fallback" class="hidden font-extrabold tracking-[0.18em] text-lg">ADIIMOS</span>
+  <style>
+    /* Subtle architectural grid background */
+    .grid-pattern {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(17, 19, 23, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 19, 23, 0.04) 1px, transparent 1px);
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Seamless marquee ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Active nav underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background-color: #111317;
+      transition: width 0.25s ease;
+    }
+    .nav-link.active,
+    .nav-link:hover {
+      color: #111317;
+    }
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Smooth accordion */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner { overflow: hidden; }
+    .faq-icon { transition: transform 0.25s ease; }
+    .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Toast notification */
+    .toast {
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-white text-obsidian font-sans antialiased selection:bg-obsidian selection:text-white">
+
+  <!-- Sticky Glassmorphic Header -->
+  <header id="site-header" class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-zinc-200/80 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo (Optional logo.png + crisp inline SVG fallback) -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <img src="logo.png" alt="ADIIMOS" class="h-8 w-auto object-contain hidden"
+          onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
+          onerror="this.classList.add('hidden');" />
+        <svg class="w-8 h-8 text-obsidian transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 6L7 54H19L32 28L40 44H29L25 54H57L32 6Z" fill="currentColor" />
+          <path d="M29 44H46L51 54H25L29 44Z" fill="#1C2128" />
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-extrabold tracking-[0.2em] text-base sm:text-lg text-obsidian">ADIIMOS</span>
+          <span class="text-[9px] font-semibold tracking-[0.26em] text-zinc-500 mt-0.5" data-i18n="brand.sub">GROUP</span>
+        </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
-        <a href="#divisions" class="hover:text-obsidian transition">Divisions</a>
-        <a href="#capabilities" class="hover:text-obsidian transition">Capabilities</a>
-        <a href="#projects" class="hover:text-obsidian transition">Projects</a>
-        <a href="#process" class="hover:text-obsidian transition">Process</a>
-        <a href="#faq" class="hover:text-obsidian transition">FAQ</a>
-        <a href="#contact" class="px-4 py-2 rounded-full bg-obsidian text-white hover:bg-slateink transition">Contact</a>
+      <!-- Desktop Navigation -->
+      <nav class="hidden xl:flex items-center gap-6 text-[13px] font-medium text-zinc-500" aria-label="Primary navigation">
+        <a href="#divisions" class="nav-link transition-colors" data-i18n="nav.divisions">Divisions</a>
+        <a href="#capabilities" class="nav-link transition-colors" data-i18n="nav.capabilities">Capabilities</a>
+        <a href="#portfolio" class="nav-link transition-colors" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#process" class="nav-link transition-colors" data-i18n="nav.process">Process</a>
+        <a href="#standards" class="nav-link transition-colors" data-i18n="nav.standards">Standards</a>
+        <a href="#insights" class="nav-link transition-colors" data-i18n="nav.insights">Insights</a>
+        <a href="#faq" class="nav-link transition-colors" data-i18n="nav.faq">FAQ</a>
       </nav>
 
-      <button id="menu-btn" class="md:hidden p-2 text-zinc-700" aria-label="Toggle Menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- EN / FR Language Switcher -->
+        <div class="inline-flex items-center rounded-full border border-zinc-200 bg-mist p-0.5 text-xs font-semibold" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full bg-obsidian text-white transition">EN</button>
+          <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1 rounded-full text-zinc-600 hover:text-obsidian transition">FR</button>
+        </div>
 
-    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 bg-white px-6 py-4 space-y-3 text-sm font-medium">
-      <a href="#divisions" class="block text-zinc-700">Divisions</a>
-      <a href="#capabilities" class="block text-zinc-700">Capabilities</a>
-      <a href="#projects" class="block text-zinc-700">Projects</a>
-      <a href="#process" class="block text-zinc-700">Process</a>
-      <a href="#faq" class="block text-zinc-700">FAQ</a>
-      <a href="#contact" class="block text-obsidian font-semibold">Contact</a>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-obsidian text-white text-xs sm:text-sm font-semibold hover:bg-slateink transition shadow-sm" data-i18n="nav.contact">
+          Contact
+        </a>
+
+        <!-- Mobile Slide-Out Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="xl:hidden p-2 rounded-lg text-zinc-700 hover:bg-mist transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="relative overflow-hidden border-b border-zinc-200/80">
-    <div class="max-w-7xl mx-auto px-6 py-24 md:py-32 grid lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 bg-mist text-xs font-medium text-zinc-600">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          ADIIMOS Group · adiimos.com
-        </div>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.06]">
-          Precision engineering meets bold entertainment.
-        </h1>
-        <p class="text-lg text-zinc-600 max-w-2xl leading-relaxed">
-          We design dependable industrial systems, custom software, and hardware alongside high-impact visual direction, stagecraft, and digital experiences. One group, built to engineer and perform.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#projects" class="px-6 py-3 rounded-full bg-obsidian text-white text-sm font-medium hover:bg-slateink transition">
-            View Projects
-          </a>
-          <a href="#contact" class="px-6 py-3 rounded-full border border-zinc-300 text-sm font-medium hover:border-obsidian transition">
-            Start a Project
-          </a>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5">
-        <div class="aspect-[4/5] rounded-2xl bg-mist border border-zinc-200 flex flex-col items-center justify-center p-10 text-center relative overflow-hidden">
-          <div class="absolute -bottom-16 -left-16 w-48 h-48 rotate-45 bg-obsidian"></div>
-          <div class="absolute -bottom-20 -right-12 w-44 h-44 rotate-12 bg-zinc-300"></div>
-          <img
-            src="logo.png"
-            alt="ADIIMOS Engineering Group"
-            class="relative z-10 max-h-64 w-auto object-contain"
-            onerror="this.style.display='none'; document.getElementById('hero-fallback').classList.remove('hidden');"
-          />
-          <div id="hero-fallback" class="hidden relative z-10 space-y-3">
-            <div class="mx-auto w-14 h-14 border-2 border-obsidian rotate-45 flex items-center justify-center mb-6">
-              <span class="-rotate-45 font-extrabold text-xl">A</span>
-            </div>
-            <div class="text-4xl font-extrabold tracking-[0.2em]">ADIIMOS</div>
-            <div class="text-xs font-medium tracking-[0.28em] text-zinc-500">ENGINEERING &amp; ENTERTAINMENT</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stats Strip -->
-    <div class="border-t border-zinc-200/80 bg-mist/60">
-      <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
-        <div>
-          <div class="text-2xl md:text-3xl font-bold">2</div>
-          <div class="text-xs uppercase tracking-wider text-zinc-500 mt-1">Core Divisions</div>
-        </div>
-        <div>
-          <div class="text-2xl md:text-3xl font-bold">100%</div>
-          <div class="text-xs uppercase tracking-wider text-zinc-500 mt-1">In-House Direction</div>
-        </div>
-        <div>
-          <div class="text-2xl md:text-3xl font-bold">End-to-End</div>
-          <div class="text-xs uppercase tracking-wider text-zinc-500 mt-1">Concept to Deployment</div>
-        </div>
-        <div>
-          <div class="text-2xl md:text-3xl font-bold">24/7</div>
-          <div class="text-xs uppercase tracking-wider text-zinc-500 mt-1">Global Digital Reach</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Divisions -->
-  <section id="divisions" class="py-24 max-w-7xl mx-auto px-6">
-    <div class="max-w-2xl mb-14">
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2">Structure</p>
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Two pillars, one standard.</h2>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="p-10 rounded-2xl border border-zinc-200 bg-white hover:border-obsidian transition flex flex-col justify-between">
-        <div>
-          <div class="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-3">01 / Engineering</div>
-          <h3 class="text-2xl font-bold mb-3">ADIIMOS Engineering</h3>
-          <p class="text-zinc-600 leading-relaxed mb-6">
-            Mechanical design, industrial troubleshooting, embedded workflows, and dependable software tools engineered for demanding real-world environments.
-          </p>
-          <ul class="space-y-2.5 text-sm text-zinc-700 mb-8">
-            <li>• Mechanical systems, CAD &amp; prototyping</li>
-            <li>• Industrial operations &amp; maintenance tooling</li>
-            <li>• Mobile, desktop &amp; offline-first applications</li>
-            <li>• Simulation, testing &amp; technical consulting</li>
-          </ul>
-        </div>
-        <a href="#projects" class="text-sm font-semibold underline underline-offset-4 hover:text-zinc-600">Explore Engineering work →</a>
-      </div>
-
-      <div class="p-10 rounded-2xl border border-zinc-200 bg-obsidian text-white flex flex-col justify-between">
-        <div>
-          <div class="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-3">02 / Entertainment</div>
-          <h3 class="text-2xl font-bold mb-3">ADIIMOS Entertainment</h3>
-          <p class="text-zinc-300 leading-relaxed mb-6">
-            Visual production, brand systems, lighting &amp; stage concepts, and interactive digital experiences crafted to command attention.
-          </p>
-          <ul class="space-y-2.5 text-sm text-zinc-200 mb-8">
-            <li>• Creative direction &amp; minimalist brand identity</li>
-            <li>• Live event, stage &amp; lighting concepts</li>
-            <li>• Motion graphics, artwork &amp; video releases</li>
-            <li>• Digital campaigns &amp; interactive web launches</li>
-          </ul>
-        </div>
-        <a href="#projects" class="text-sm font-semibold underline underline-offset-4 hover:text-zinc-300">Explore Entertainment work →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Capabilities -->
-  <section id="capabilities" class="py-24 bg-mist border-y border-zinc-200/80">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="max-w-2xl mb-14">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2">Capabilities</p>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">What we build and deliver.</h2>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="p-7 rounded-2xl bg-white border border-zinc-200">
-          <div class="w-10 h-10 rounded-lg bg-obsidian text-white flex items-center justify-center font-bold text-sm mb-5">01</div>
-          <h3 class="font-bold text-lg mb-2">Custom Software &amp; Apps</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Android, desktop, and web tools built for speed, offline reliability, and clean light/dark UI.</p>
-        </div>
-        <div class="p-7 rounded-2xl bg-white border border-zinc-200">
-          <div class="w-10 h-10 rounded-lg bg-obsidian text-white flex items-center justify-center font-bold text-sm mb-5">02</div>
-          <h3 class="font-bold text-lg mb-2">Industrial Systems</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Production reporting, inspection checklists, maintenance logs, and line optimization.</p>
-        </div>
-        <div class="p-7 rounded-2xl bg-white border border-zinc-200">
-          <div class="w-10 h-10 rounded-lg bg-obsidian text-white flex items-center justify-center font-bold text-sm mb-5">03</div>
-          <h3 class="font-bold text-lg mb-2">Simulation &amp; R&amp;D</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Thermal-mechanical modeling, structural analysis, and material comparison studies.</p>
-        </div>
-        <div class="p-7 rounded-2xl bg-white border border-zinc-200">
-          <div class="w-10 h-10 rounded-lg bg-obsidian text-white flex items-center justify-center font-bold text-sm mb-5">04</div>
-          <h3 class="font-bold text-lg mb-2">Brand &amp; Visual Identity</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Sharp geometric marks, typography systems, and cohesive minimalist design languages.</p>
-        </div>
-        <div class="p-7 rounded-2xl bg-white border border-zinc-200">
-          <div class="w-10 h-10 rounded-lg bg-obsidian text-white flex items-center justify-center font-bold text-sm mb-5">05</div>
-          <h3 class="font-bold text-lg mb-2">Media &amp; Digital Content</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Custom illustration direction, short-form visual clips, and launch-ready promotional assets.</p>
-        </div>
-        <div class="p-7 rounded-2xl bg-white border border-zinc-200">
-          <div class="w-10 h-10 rounded-lg bg-obsidian text-white flex items-center justify-center font-bold text-sm mb-5">06</div>
-          <h3 class="font-bold text-lg mb-2">Live &amp; Stage Concepts</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Visual staging, lighting direction, and audience-first event production planning.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects with Filter -->
-  <section id="projects" class="py-24 max-w-7xl mx-auto px-6">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+  <!-- Mobile Slide-Out Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden xl:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-white shadow-2xl border-l border-zinc-200 flex flex-col justify-between p-6">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2">Selected Work</p>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Featured initiatives</h2>
-      </div>
-      <div class="flex flex-wrap gap-2" id="filter-buttons">
-        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-white">All</button>
-        <button data-filter="engineering" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-300 text-zinc-700 hover:border-obsidian">Engineering</button>
-        <button data-filter="entertainment" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-300 text-zinc-700 hover:border-obsidian">Entertainment</button>
-      </div>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
-      <article data-category="engineering" class="project-card p-6 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
-        <div>
-          <span class="inline-block px-2.5 py-1 rounded bg-mist text-xs font-medium text-zinc-600">Engineering · Mobile</span>
-          <h3 class="text-lg font-bold mt-4 mb-2">Shift &amp; Production Manager</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Mobile workflow for tracking line output, anomalies, checklists, and shift handovers.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-zinc-100 text-xs text-zinc-400">Kotlin · Jetpack Compose · Cloud Sync</div>
-      </article>
-
-      <article data-category="engineering" class="project-card p-6 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
-        <div>
-          <span class="inline-block px-2.5 py-1 rounded bg-mist text-xs font-medium text-zinc-600">Engineering · Desktop</span>
-          <h3 class="text-lg font-bold mt-4 mb-2">Operations &amp; Maintenance Suite</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Role-based desktop software covering machine performance, logs, and reporting.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-zinc-100 text-xs text-zinc-400">Python · PySide6 · SQLite</div>
-      </article>
-
-      <article data-category="engineering" class="project-card p-6 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
-        <div>
-          <span class="inline-block px-2.5 py-1 rounded bg-mist text-xs font-medium text-zinc-600">Engineering · Simulation</span>
-          <h3 class="text-lg font-bold mt-4 mb-2">Thermal-Stress Frame Analysis</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">3D coupled finite-element evaluation comparing structural alloys and composites.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-zinc-100 text-xs text-zinc-400">FEA · Thermal Modeling · Materials</div>
-      </article>
-
-      <article data-category="entertainment" class="project-card p-6 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
-        <div>
-          <span class="inline-block px-2.5 py-1 rounded bg-obsidian text-white text-xs font-medium">Entertainment · Brand</span>
-          <h3 class="text-lg font-bold mt-4 mb-2">ADIIMOS Visual Identity</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Minimalist geometric monogram, typography system, and digital launch kit.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-zinc-100 text-xs text-zinc-400">Identity · Direction · Web</div>
-      </article>
-
-      <article data-category="entertainment" class="project-card p-6 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
-        <div>
-          <span class="inline-block px-2.5 py-1 rounded bg-obsidian text-white text-xs font-medium">Entertainment · Media</span>
-          <h3 class="text-lg font-bold mt-4 mb-2">Stage &amp; Lighting Concepts</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Modular visual production layouts designed for live performances and events.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-zinc-100 text-xs text-zinc-400">Staging · Visuals · Direction</div>
-      </article>
-
-      <article data-category="entertainment" class="project-card p-6 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
-        <div>
-          <span class="inline-block px-2.5 py-1 rounded bg-obsidian text-white text-xs font-medium">Entertainment · Digital</span>
-          <h3 class="text-lg font-bold mt-4 mb-2">Interactive Media Releases</h3>
-          <p class="text-sm text-zinc-600 leading-relaxed">Custom artwork direction, short animated clips, and campaign assets.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-zinc-100 text-xs text-zinc-400">Motion · Illustration · Campaigns</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Process -->
-  <section id="process" class="py-24 bg-obsidian text-white">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="max-w-2xl mb-14">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 mb-2">How We Work</p>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Clear execution, zero clutter.</h2>
-      </div>
-
-      <div class="grid md:grid-cols-4 gap-8">
-        <div class="border-t border-zinc-700 pt-6">
-          <div class="text-xs font-mono text-zinc-400 mb-2">STEP 01</div>
-          <h3 class="font-bold text-lg mb-2">Discovery</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">Define constraints, goals, technical requirements, and audience impact.</p>
-        </div>
-        <div class="border-t border-zinc-700 pt-6">
-          <div class="text-xs font-mono text-zinc-400 mb-2">STEP 02</div>
-          <h3 class="font-bold text-lg mb-2">Architecture</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">Blueprint the system, interface, or creative concept before building.</p>
-        </div>
-        <div class="border-t border-zinc-700 pt-6">
-          <div class="text-xs font-mono text-zinc-400 mb-2">STEP 03</div>
-          <h3 class="font-bold text-lg mb-2">Build &amp; Test</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">Iterative prototyping, real-world testing, and visual polish.</p>
-        </div>
-        <div class="border-t border-zinc-700 pt-6">
-          <div class="text-xs font-mono text-zinc-400 mb-2">STEP 04</div>
-          <h3 class="font-bold text-lg mb-2">Launch</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">Deploy cleanly, document everything, and support ongoing operations.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about" class="py-24 max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-start">
-    <div class="md:col-span-5">
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2">About ADIIMOS</p>
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Built to ship and perform.</h2>
-    </div>
-    <div class="md:col-span-7 space-y-4 text-zinc-600 leading-relaxed">
-      <p>
-        ADIIMOS Engineering &amp; Entertainment Group operates at the intersection of rigorous technical execution and high-impact creative direction.
-      </p>
-      <p>
-        Whether engineering a shop-floor tool, analyzing a structural assembly, or staging a public media launch, the goal remains the same: strip away noise, deliver dependable craft, and make the result unmistakable.
-      </p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="py-24 bg-mist border-y border-zinc-200/80">
-    <div class="max-w-3xl mx-auto px-6">
-      <div class="text-center mb-12">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2">FAQ</p>
-        <h2 class="text-3xl font-bold tracking-tight">Common questions</h2>
-      </div>
-
-      <div class="space-y-3">
-        <details class="group bg-white border border-zinc-200 rounded-xl p-5">
-          <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
-            What does ADIIMOS Group focus on?
-            <span class="text-zinc-400 group-open:rotate-45 transition">+</span>
-          </summary>
-          <p class="text-sm text-zinc-600 mt-3 leading-relaxed">We combine engineering (industrial systems, software, prototyping) with entertainment (brand identity, stage concepts, digital media) under one unified group.</p>
-        </details>
-        <details class="group bg-white border border-zinc-200 rounded-xl p-5">
-          <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
-            Do you take on custom software or industrial projects?
-            <span class="text-zinc-400 group-open:rotate-45 transition">+</span>
-          </summary>
-          <p class="text-sm text-zinc-600 mt-3 leading-relaxed">Yes—reach out through the contact form below or email us directly with your project scope and timeline.</p>
-        </details>
-        <details class="group bg-white border border-zinc-200 rounded-xl p-5">
-          <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
-            Can you collaborate remotely?
-            <span class="text-zinc-400 group-open:rotate-45 transition">+</span>
-          </summary>
-          <p class="text-sm text-zinc-600 mt-3 leading-relaxed">Yes, most software, design, simulation, and creative direction engagements can be executed remotely worldwide.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="py-24 max-w-7xl mx-auto px-6">
-    <div class="grid lg:grid-cols-12 gap-12">
-      <div class="lg:col-span-5 space-y-5">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">Contact</p>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Start a project with ADIIMOS.</h2>
-        <p class="text-zinc-600 leading-relaxed">
-          Reach out for engineering partnerships, custom software builds, production bookings, or press inquiries.
-        </p>
-        <div class="pt-2 space-y-2 text-sm">
-          <div><span class="text-zinc-400">Email:</span> <a href="mailto:contact@adiimos.com" class="font-semibold hover:underline">contact@adiimos.com</a></div>
-          <div><span class="text-zinc-400">Web:</span> <span class="font-semibold">adiimos.com</span></div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-7">
-        <form id="contact-form" class="p-8 rounded-2xl border border-zinc-200 bg-mist/50 space-y-4">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">Name</label>
-              <input type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">Email</label>
-              <input type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">Division</label>
-            <select class="w-full px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian">
-              <option>ADIIMOS Engineering</option>
-              <option>ADIIMOS Entertainment</option>
-              <option>General / Partnership</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">Message</label>
-            <textarea rows="4" required placeholder="Tell us about your project..." class="w-full px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian"></textarea>
-          </div>
-          <button type="submit" class="px-6 py-3 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-slateink transition">
-            Send Message
+        <div class="flex items-center justify-between pb-5 border-b border-zinc-100">
+          <span class="font-extrabold tracking-[0.2em] text-base">ADIIMOS</span>
+          <button id="drawer-close-btn" type="button" aria-label="Close menu" class="p-2 rounded-lg text-zinc-600 hover:bg-mist">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
           </button>
-          <p id="form-status" class="hidden text-sm text-emerald-700 font-medium pt-1">
-            Message captured! To receive submissions by email on GitHub Pages, connect this form to Formspree or email contact@adiimos.com directly.
-          </p>
-        </form>
+        </div>
+        <nav class="mt-5 space-y-1 text-sm font-medium">
+          <a href="#divisions" class="drawer-link block px-3 py-2.5 rounded-lg text-zinc-700 hover:bg-mist hover:text-obsidian" data-i18n="nav.divisions">Divisions</a>
+          <a href="#capabilities" class="drawer-link block px-3 py-2.5 rounded-lg text-zinc-700 hover:bg-mist hover:text-obsidian" data-i18n="nav.capabilities">Capabilities</a>
+          <a href="#portfolio" class="drawer-link block px-3 py-2.5 rounded-lg text-zinc-700 hover:bg-mist hover:text-obsidian" data-i18n="nav.portfolio">Portfolio</a>
+          <a href="#process" class="drawer-link block px-3 py-2.5 rounded-lg text-zinc-700 hover:bg-mist hover:text-obsidian" data-i18n="nav.process">Process</a>
+          <a href="#standards" class="drawer-link block px-3 py-2.5 rounded-lg text-zinc-700 hover:bg-mist hover:text-obsidian" data-i18n="nav.standards">Standards</a>
+          <a href="#insights" class="drawer-link block px-3 py-2.5 rounded-lg text-zinc-700 hover:bg-mist hover:text-obsidian" data-i18n="nav.insights">Insights</a>
+          <a href="#faq" class="drawer-link block px-3 py-2.5 rounded-lg text-zinc-700 hover:bg-mist hover:text-obsidian" data-i18n="nav.faq">FAQ</a>
+        </nav>
+      </div>
+      <div class="pt-5 border-t border-zinc-100 space-y-3">
+        <a href="#contact" class="drawer-link block w-full py-3 rounded-full bg-obsidian text-white text-center text-sm font-semibold hover:bg-slateink transition" data-i18n="nav.contact">Contact</a>
+        <div class="text-xs text-zinc-400 text-center">Oran, Algeria · CET · Worldwide</div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Footer -->
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-zinc-200/80 grid-pattern">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6 reveal visible">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-zinc-200 bg-white shadow-sm text-xs font-medium text-zinc-600">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span data-i18n="hero.badge">ADIIMOS Group · adiimos.com · Available for 2027 Mandates</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-obsidian" data-i18n="hero.title">
+            Precision engineering meets bold entertainment.
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-600 max-w-2xl leading-relaxed" data-i18n="hero.desc">
+            ADIIMOS Group engineers dependable industrial systems, custom mobile/desktop software, and thermal-stress analyses alongside sharp visual identity, stagecraft, and interactive digital media.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a href="#portfolio" class="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-slateink transition shadow-sm">
+              <span data-i18n="hero.ctaPrimary">Explore Case Studies</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </a>
+            <a href="#contact" class="inline-flex justify-center items-center px-7 py-3.5 rounded-full border border-zinc-300 bg-white text-obsidian text-sm font-semibold hover:border-obsidian transition" data-i18n="hero.ctaSecondary">
+              Build a Project Brief
+            </a>
+          </div>
+        </div>
+
+        <!-- Architectural Brand Showcase Card -->
+        <div class="lg:col-span-5 reveal visible">
+          <div class="aspect-[4/5] max-w-md mx-auto rounded-3xl bg-mist border border-zinc-200 flex flex-col items-center justify-center p-10 text-center relative overflow-hidden shadow-sm">
+            <div class="absolute -bottom-20 -left-20 w-56 h-56 rotate-45 bg-obsidian"></div>
+            <div class="absolute -bottom-24 -right-14 w-48 h-48 rotate-12 bg-zinc-300/90"></div>
+            <div class="absolute top-5 left-5 px-2.5 py-1 rounded-full bg-white/90 border border-zinc-200 text-[10px] font-semibold tracking-widest text-zinc-500">
+              ORAN · CET
+            </div>
+            <div class="absolute top-5 right-5 px-2.5 py-1 rounded-full bg-obsidian text-white text-[10px] font-semibold tracking-widest">
+              EST. 2026
+            </div>
+
+            <div class="relative z-10 flex flex-col items-center">
+              <svg class="w-32 h-32 text-obsidian drop-shadow-sm mb-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ADIIMOS Monogram">
+                <path d="M32 6L7 54H19L32 28L40 44H29L25 54H57L32 6Z" fill="currentColor" />
+                <path d="M29 44H46L51 54H25L29 44Z" fill="#1C2128" />
+              </svg>
+              <div class="text-4xl font-extrabold tracking-[0.2em] text-obsidian">ADIIMOS</div>
+              <div class="text-[11px] font-semibold tracking-[0.28em] text-zinc-500 mt-2" data-i18n="hero.cardTag">
+                ENGINEERING &amp; ENTERTAINMENT
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee Ticker Strip -->
+      <div class="border-t border-zinc-200/80 bg-obsidian text-white py-3.5 overflow-hidden marquee-wrap select-none">
+        <div class="marquee-track text-xs font-semibold uppercase tracking-[0.22em] text-zinc-300">
+          <div class="flex items-center gap-10 pr-10">
+            <span>Mechanical Engineering</span><span class="text-zinc-600">•</span>
+            <span>Industrial Automation</span><span class="text-zinc-600">•</span>
+            <span>Mobile &amp; Desktop Software</span><span class="text-zinc-600">•</span>
+            <span>Thermal-Stress FEA</span><span class="text-zinc-600">•</span>
+            <span>Brand Identity</span><span class="text-zinc-600">•</span>
+            <span>Stagecraft</span><span class="text-zinc-600">•</span>
+            <span>Digital Media</span><span class="text-zinc-600">•</span>
+          </div>
+          <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+            <span>Mechanical Engineering</span><span class="text-zinc-600">•</span>
+            <span>Industrial Automation</span><span class="text-zinc-600">•</span>
+            <span>Mobile &amp; Desktop Software</span><span class="text-zinc-600">•</span>
+            <span>Thermal-Stress FEA</span><span class="text-zinc-600">•</span>
+            <span>Brand Identity</span><span class="text-zinc-600">•</span>
+            <span>Stagecraft</span><span class="text-zinc-600">•</span>
+            <span>Digital Media</span><span class="text-zinc-600">•</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated KPI Counters -->
+      <div class="border-t border-zinc-200/80 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center lg:text-left">
+          <div>
+            <div class="text-3xl font-extrabold text-obsidian tabular-nums"><span class="counter" data-target="2">0</span></div>
+            <div class="text-xs font-medium uppercase tracking-wider text-zinc-500 mt-1" data-i18n="kpi.1">Divisions</div>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-obsidian tabular-nums"><span class="counter" data-target="7">0</span>+</div>
+            <div class="text-xs font-medium uppercase tracking-wider text-zinc-500 mt-1" data-i18n="kpi.2">Core Disciplines</div>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-obsidian tabular-nums"><span class="counter" data-target="100">0</span>%</div>
+            <div class="text-xs font-medium uppercase tracking-wider text-zinc-500 mt-1" data-i18n="kpi.3">Turnkey Delivery</div>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-obsidian">24/7</div>
+            <div class="text-xs font-medium uppercase tracking-wider text-zinc-500 mt-1" data-i18n="kpi.4">Global Reach</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Pillar Divisions Showcase -->
+    <section id="divisions" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2" data-i18n="divisions.eyebrow">Structure</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="divisions.title">Two pillars, one standard.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- 01 / ADIIMOS Engineering -->
+        <article class="reveal p-8 sm:p-10 rounded-3xl border border-zinc-200 bg-white hover:border-obsidian transition-all duration-300 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">
+              <span class="w-2 h-2 rounded-full bg-obsidian"></span>
+              01 / ADIIMOS Engineering
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold mb-3" data-i18n="div.eng.title">Industrial &amp; Software Systems</h3>
+            <p class="text-zinc-600 leading-relaxed mb-6" data-i18n="div.eng.desc">
+              Mechanical engineering, industrial automation, thermal-stress FEA, and reliable mobile &amp; desktop software built for demanding operational environments.
+            </p>
+            <ul class="space-y-2.5 text-sm text-zinc-700 mb-8">
+              <li class="flex items-start gap-2.5"><span class="text-obsidian font-bold">•</span><span data-i18n="div.eng.b1">Android (Kotlin/Compose) &amp; Python/PySide6 apps</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-obsidian font-bold">•</span><span data-i18n="div.eng.b2">3D CAD, prototyping &amp; thermal-stress FEA</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-obsidian font-bold">•</span><span data-i18n="div.eng.b3">Shift tracking, maintenance logs &amp; automation</span></li>
+            </ul>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-zinc-100">
+            <button type="button" data-division-modal="engineering" class="px-5 py-2.5 rounded-full bg-obsidian text-white text-xs sm:text-sm font-semibold hover:bg-slateink transition" data-i18n="div.specsBtn">
+              Expand Spec Sheet
+            </button>
+            <a href="#portfolio" data-jump-filter="engineering" class="text-sm font-semibold text-zinc-600 hover:text-obsidian transition" data-i18n="div.eng.link">
+              View Engineering work →
+            </a>
+          </div>
+        </article>
+
+        <!-- 02 / ADIIMOS Entertainment -->
+        <article class="reveal p-8 sm:p-10 rounded-3xl border border-obsidian bg-obsidian text-white flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+              02 / ADIIMOS Entertainment
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold mb-3" data-i18n="div.ent.title">Identity, Stagecraft &amp; Media</h3>
+            <p class="text-zinc-300 leading-relaxed mb-6" data-i18n="div.ent.desc">
+              Creative direction, minimalist brand identity systems, modular live stage &amp; lighting concepts, and high-impact digital media releases.
+            </p>
+            <ul class="space-y-2.5 text-sm text-zinc-200 mb-8">
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">•</span><span data-i18n="div.ent.b1">Monogram, typography &amp; design token systems</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">•</span><span data-i18n="div.ent.b2">Modular stage plots &amp; synchronized lighting cues</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">•</span><span data-i18n="div.ent.b3">Motion assets, teasers &amp; interactive web launches</span></li>
+            </ul>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-white/10">
+            <button type="button" data-division-modal="entertainment" class="px-5 py-2.5 rounded-full bg-white text-obsidian text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition" data-i18n="div.specsBtn">
+              Expand Spec Sheet
+            </button>
+            <a href="#portfolio" data-jump-filter="entertainment" class="text-sm font-semibold text-zinc-300 hover:text-white transition" data-i18n="div.ent.link">
+              View Entertainment work →
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Capabilities Matrix (6 Detailed Cards) -->
+    <section id="capabilities" class="py-24 bg-mist border-y border-zinc-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2" data-i18n="cap.eyebrow">Capabilities Matrix</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="cap.title">Six disciplines engineered for scale.</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500 bg-mist px-2.5 py-1 rounded-full">2–6 Weeks</span>
+              </div>
+              <h3 class="font-bold text-lg mb-2" data-i18n="cap.1.t">Mobile &amp; Desktop Software</h3>
+              <p class="text-sm text-zinc-600 leading-relaxed mb-4" data-i18n="cap.1.d">Offline-first operational apps with crisp light/dark UI, role-based access, and automated reporting.</p>
+              <ul class="text-xs text-zinc-500 space-y-1.5 border-t border-zinc-100 pt-3">
+                <li>• Kotlin / Jetpack Compose Android builds</li>
+                <li>• Python / PySide6 desktop suites</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500 bg-mist px-2.5 py-1 rounded-full">1–4 Weeks</span>
+              </div>
+              <h3 class="font-bold text-lg mb-2" data-i18n="cap.2.t">Industrial Automation</h3>
+              <p class="text-sm text-zinc-600 leading-relaxed mb-4" data-i18n="cap.2.d">Shop-floor tracking, shift handover sheets, anomaly logging, and preventive maintenance workflows.</p>
+              <ul class="text-xs text-zinc-500 space-y-1.5 border-t border-zinc-100 pt-3">
+                <li>• Standard operating checklists</li>
+                <li>• Automated CSV / PDF shift exports</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500 bg-mist px-2.5 py-1 rounded-full">1–3 Weeks</span>
+              </div>
+              <h3 class="font-bold text-lg mb-2" data-i18n="cap.3.t">Thermal-Stress FEA &amp; CAD</h3>
+              <p class="text-sm text-zinc-600 leading-relaxed mb-4" data-i18n="cap.3.d">Coupled structural and thermal finite-element analysis to validate materials before fabrication.</p>
+              <ul class="text-xs text-zinc-500 space-y-1.5 border-t border-zinc-100 pt-3">
+                <li>• 3D meshing &amp; load case comparison</li>
+                <li>• Alloy &amp; composite trade studies</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500 bg-mist px-2.5 py-1 rounded-full">1–2 Weeks</span>
+              </div>
+              <h3 class="font-bold text-lg mb-2" data-i18n="cap.4.t">Brand Identity Systems</h3>
+              <p class="text-sm text-zinc-600 leading-relaxed mb-4" data-i18n="cap.4.d">Minimalist geometric marks, typography hierarchies, and cohesive digital design tokens.</p>
+              <ul class="text-xs text-zinc-500 space-y-1.5 border-t border-zinc-100 pt-3">
+                <li>• Vector SVG monograms &amp; lockups</li>
+                <li>• Web &amp; print brand guidelines</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500 bg-mist px-2.5 py-1 rounded-full">2–4 Weeks</span>
+              </div>
+              <h3 class="font-bold text-lg mb-2" data-i18n="cap.5.t">Stagecraft &amp; Lighting</h3>
+              <p class="text-sm text-zinc-600 leading-relaxed mb-4" data-i18n="cap.5.d">Modular live-event truss geometry, lighting lookbooks, and audience-focused show cues.</p>
+              <ul class="text-xs text-zinc-500 space-y-1.5 border-t border-zinc-100 pt-3">
+                <li>• Stage plots &amp; 3D pre-visualization</li>
+                <li>• Synchronized lighting cue frameworks</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500 bg-mist px-2.5 py-1 rounded-full">1–3 Weeks</span>
+              </div>
+              <h3 class="font-bold text-lg mb-2" data-i18n="cap.6.t">Digital Media Releases</h3>
+              <p class="text-sm text-zinc-600 leading-relaxed mb-4" data-i18n="cap.6.d">Editorial artwork, motion teasers, and fast static launch sites built for high conversion.</p>
+              <ul class="text-xs text-zinc-500 space-y-1.5 border-t border-zinc-100 pt-3">
+                <li>• Multi-platform launch asset packs</li>
+                <li>• Interactive web landing experiences</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio / Case Studies Section -->
+    <section id="portfolio" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2" data-i18n="port.eyebrow">Portfolio &amp; Case Studies</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="port.title">Selected engineering &amp; creative work</h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="filter-tabs" role="tablist" aria-label="Filter case studies">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-white transition" data-i18n="port.all">All (6)</button>
+          <button type="button" data-filter="engineering" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-300 text-zinc-700 hover:border-obsidian transition" data-i18n="port.eng">Engineering</button>
+          <button type="button" data-filter="software" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-300 text-zinc-700 hover:border-obsidian transition" data-i18n="port.soft">Software</button>
+          <button type="button" data-filter="entertainment" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-300 text-zinc-700 hover:border-obsidian transition" data-i18n="port.ent">Entertainment</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4-Step Delivery Process Timeline -->
+    <section id="process" class="py-24 bg-obsidian text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 mb-2" data-i18n="proc.eyebrow">Delivery Process</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="proc.title">Four phases. Zero guesswork.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-5" id="process-steps">
+          <button type="button" data-step="0" class="process-step text-left p-6 rounded-2xl border border-white bg-white/10 transition focus:outline-none">
+            <div class="text-xs font-mono text-zinc-300 mb-2">01</div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="proc.1.t">Discovery</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed" data-i18n="proc.1.d">Scope constraints, operational KPIs, technical stack, and creative intent.</p>
+          </button>
+
+          <button type="button" data-step="1" class="process-step text-left p-6 rounded-2xl border border-zinc-800 bg-white/[0.02] hover:border-zinc-500 transition focus:outline-none">
+            <div class="text-xs font-mono text-zinc-400 mb-2">02</div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="proc.2.t">Architecture</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="proc.2.d">System blueprint, UI wireframes, CAD concept, or stage direction deck.</p>
+          </button>
+
+          <button type="button" data-step="2" class="process-step text-left p-6 rounded-2xl border border-zinc-800 bg-white/[0.02] hover:border-zinc-500 transition focus:outline-none">
+            <div class="text-xs font-mono text-zinc-400 mb-2">03</div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="proc.3.t">Build &amp; Test</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="proc.3.d">Iterative coding, FEA validation, or visual rehearsal until zero friction remains.</p>
+          </button>
+
+          <button type="button" data-step="3" class="process-step text-left p-6 rounded-2xl border border-zinc-800 bg-white/[0.02] hover:border-zinc-500 transition focus:outline-none">
+            <div class="text-xs font-mono text-zinc-400 mb-2">04</div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="proc.4.t">Launch &amp; Support</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="proc.4.d">Clean production deployment, full documentation, and continuous support.</p>
+          </button>
+        </div>
+
+        <div class="mt-8 p-6 sm:p-7 rounded-2xl border border-zinc-800 bg-slateink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-zinc-400" id="step-detail-label">PHASE 01 — DELIVERABLE</span>
+            <p class="text-sm sm:text-base text-white mt-1.5" id="step-detail-text">Technical brief, feasibility matrix, timeline breakdown, and success metrics.</p>
+          </div>
+          <a href="#contact" class="shrink-0 inline-flex justify-center px-5 py-2.5 rounded-full bg-white text-obsidian text-xs font-semibold hover:bg-zinc-200 transition" data-i18n="proc.cta">
+            Initiate Phase 01
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Standards & Quality Bar -->
+    <section id="standards" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2" data-i18n="std.eyebrow">Why ADIIMOS</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="std.title">Standards &amp; quality bar.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal p-8 rounded-3xl border border-zinc-200 bg-white">
+          <div class="text-xs font-mono text-zinc-400 mb-4">STANDARD / 01</div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="std.1.t">Precision</h3>
+          <p class="text-sm text-zinc-600 leading-relaxed" data-i18n="std.1.d">Every load calculation, software state, and typographic grid is verified intentionally—built to perform reliably under real-world pressure.</p>
+        </div>
+
+        <div class="reveal p-8 rounded-3xl border border-zinc-200 bg-mist">
+          <div class="text-xs font-mono text-zinc-400 mb-4">STANDARD / 02</div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="std.2.t">Speed</h3>
+          <p class="text-sm text-zinc-600 leading-relaxed" data-i18n="std.2.d">Lean direct execution with zero agency bloat. Fast iteration cycles move projects cleanly from initial brief to live deployment.</p>
+        </div>
+
+        <div class="reveal p-8 rounded-3xl border border-obsidian bg-obsidian text-white">
+          <div class="text-xs font-mono text-zinc-400 mb-4">STANDARD / 03</div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="std.3.t">Minimalist Craft</h3>
+          <p class="text-sm text-zinc-300 leading-relaxed" data-i18n="std.3.d">Clarity outlasts noise. We strip away unnecessary visual clutter so interfaces, hardware, and stage visuals speak immediately.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights / News Section with Modal Reader -->
+    <section id="insights" class="py-24 bg-mist border-y border-zinc-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2" data-i18n="ins.eyebrow">Insights &amp; Dispatches</p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="ins.title">Notes from the group.</h2>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6" id="insights-grid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="py-24 max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2">FAQ</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="faq.title">Frequently asked questions</h2>
+      </div>
+
+      <div class="space-y-3 reveal" id="faq-list">
+        <div class="faq-item bg-white border border-zinc-200 rounded-2xl overflow-hidden" data-open="true">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left font-semibold text-sm sm:text-base flex justify-between items-center gap-4">
+            <span data-i18n="faq.q1">What scope of projects does ADIIMOS Group handle?</span>
+            <span class="faq-icon text-zinc-400 text-xl leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-6 pb-5 text-sm text-zinc-600 leading-relaxed" data-i18n="faq.a1">
+              We take on industrial engineering &amp; FEA studies, custom Android/desktop software, minimalist brand identities, live stage concepts, and interactive web/media launches.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border border-zinc-200 rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left font-semibold text-sm sm:text-base flex justify-between items-center gap-4">
+            <span data-i18n="faq.q2">What are typical delivery timelines?</span>
+            <span class="faq-icon text-zinc-400 text-xl leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-6 pb-5 text-sm text-zinc-600 leading-relaxed" data-i18n="faq.a2">
+              Brand identity and FEA studies typically ship in 1–3 weeks. Custom Android or desktop applications generally take 2–6 weeks depending on integrations and testing scope.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border border-zinc-200 rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left font-semibold text-sm sm:text-base flex justify-between items-center gap-4">
+            <span data-i18n="faq.q3">Do you collaborate remotely across time zones?</span>
+            <span class="faq-icon text-zinc-400 text-xl leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-6 pb-5 text-sm text-zinc-600 leading-relaxed" data-i18n="faq.a3">
+              Yes. Based in Oran, Algeria (CET), we work seamlessly with teams across Europe, North Africa, the Middle East, and worldwide.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border border-zinc-200 rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left font-semibold text-sm sm:text-base flex justify-between items-center gap-4">
+            <span data-i18n="faq.q4">Which technical stacks do you specialize in?</span>
+            <span class="faq-icon text-zinc-400 text-xl leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-6 pb-5 text-sm text-zinc-600 leading-relaxed" data-i18n="faq.a4">
+              For software: Kotlin, Jetpack Compose, Python, PySide6, SQLite, Tailwind CSS, and modern web standards. For engineering: CAD modeling and coupled thermal-stress FEA.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact + Interactive Project Brief Builder -->
+    <section id="contact" class="py-24 bg-mist border-t border-zinc-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
+        <!-- Left Info + Quick Brief Builder -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500" data-i18n="contact.eyebrow">Contact &amp; Brief Builder</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="contact.title">Start a project with ADIIMOS.</h2>
+          <p class="text-zinc-600 leading-relaxed" data-i18n="contact.desc">
+            Select your scope using the quick brief builder to auto-estimate timeline and pre-fill your message, or write directly to contact@adiimos.com.
+          </p>
+
+          <!-- Direct Info Cards -->
+          <div class="space-y-3">
+            <a href="mailto:contact@adiimos.com" class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition group">
+              <div class="w-10 h-10 rounded-xl bg-mist flex items-center justify-center text-obsidian group-hover:bg-obsidian group-hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-zinc-400">Direct Email</div>
+                <div class="text-sm font-semibold text-obsidian">contact@adiimos.com</div>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-zinc-200">
+              <div class="w-10 h-10 rounded-xl bg-mist flex items-center justify-center text-obsidian">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-zinc-400">Location &amp; Timezone</div>
+                <div class="text-sm font-semibold text-obsidian">Oran, Algeria · CET / Remote Worldwide</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Project Estimator / Brief Builder -->
+          <div class="p-6 rounded-2xl bg-white border border-zinc-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-obsidian" data-i18n="est.title">Quick Project Brief Builder</h3>
+              <span id="est-timeline" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-mist text-zinc-700">Est. 2–4 Weeks</span>
+            </div>
+            <div class="flex flex-wrap gap-2" id="est-chips">
+              <button type="button" data-weeks="3" data-label="Mobile / Desktop App" class="est-chip px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-300 text-zinc-700 hover:border-obsidian transition">Mobile / Desktop App</button>
+              <button type="button" data-weeks="2" data-label="Thermal-Stress FEA" class="est-chip px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-300 text-zinc-700 hover:border-obsidian transition">Thermal-Stress FEA</button>
+              <button type="button" data-weeks="2" data-label="Industrial Automation" class="est-chip px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-300 text-zinc-700 hover:border-obsidian transition">Industrial Automation</button>
+              <button type="button" data-weeks="1" data-label="Brand Identity" class="est-chip px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-300 text-zinc-700 hover:border-obsidian transition">Brand Identity</button>
+              <button type="button" data-weeks="2" data-label="Stage & Lighting" class="est-chip px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-300 text-zinc-700 hover:border-obsidian transition">Stage &amp; Lighting</button>
+              <button type="button" data-weeks="2" data-label="Digital Media Launch" class="est-chip px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-300 text-zinc-700 hover:border-obsidian transition">Digital Media Launch</button>
+            </div>
+            <button id="apply-brief-btn" type="button" class="w-full py-2.5 rounded-xl bg-mist border border-zinc-200 hover:border-obsidian text-xs font-semibold text-obsidian transition" data-i18n="est.apply">
+              Copy Brief into Contact Form ↓
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Validated Form -->
+        <div class="lg:col-span-7 reveal">
+          <form id="contact-form" novalidate class="p-6 sm:p-9 rounded-3xl bg-white border border-zinc-200 shadow-sm space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cf-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5" data-i18n="form.name">Name</label>
+                <input id="cf-name" type="text" required placeholder="Your full name"
+                  class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian transition" />
+              </div>
+              <div>
+                <label for="cf-email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5" data-i18n="form.email">Email</label>
+                <input id="cf-email" type="email" required placeholder="you@company.com"
+                  class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian transition" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cf-division" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5" data-i18n="form.division">Division</label>
+                <select id="cf-division"
+                  class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian transition">
+                  <option value="ADIIMOS Engineering">ADIIMOS Engineering</option>
+                  <option value="ADIIMOS Entertainment">ADIIMOS Entertainment</option>
+                  <option value="Both / Group Partnership">Both / Group Partnership</option>
+                </select>
+              </div>
+              <div>
+                <label for="cf-subject" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5" data-i18n="form.subject">Subject</label>
+                <input id="cf-subject" type="text" required placeholder="Project inquiry"
+                  class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="cf-message" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5" data-i18n="form.message">Message</label>
+              <textarea id="cf-message" rows="5" required placeholder="Describe your objectives, technical requirements, and target launch date..."
+                class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian transition resize-none"></textarea>
+            </div>
+
+            <div id="form-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+
+            <button id="cf-submit" type="submit"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-slateink transition">
+              <span data-i18n="form.send">Validate &amp; Send Brief</span>
+            </button>
+
+            <div id="form-success" class="hidden p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-3">
+              <div class="font-semibold text-sm flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span data-i18n="form.successTitle">Brief validated &amp; ready to send!</span>
+              </div>
+              <p class="text-xs sm:text-sm text-emerald-800" data-i18n="form.successDesc">
+                Click below to open this pre-filled message directly in your email client addressed to contact@adiimos.com.
+              </p>
+              <a id="mailto-launch" href="mailto:contact@adiimos.com"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian text-white text-xs font-semibold hover:bg-slateink transition">
+                <span data-i18n="form.openMail">Open in Email Client</span> →
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full Multi-Column Corporate Footer -->
   <footer class="border-t border-zinc-200 bg-white">
-    <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between gap-6 items-start md:items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="space-y-4">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-7 h-7 text-obsidian" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 6L7 54H19L32 28L40 44H29L25 54H57L32 6Z" fill="currentColor" />
+            <path d="M29 44H46L51 54H25L29 44Z" fill="#1C2128" />
+          </svg>
+          <span class="font-extrabold tracking-[0.2em] text-base">ADIIMOS</span>
+        </div>
+        <p class="text-sm text-zinc-500 leading-relaxed" data-i18n="footer.desc">
+          Engineering &amp; Entertainment Group — building industrial systems, custom software, and bold digital experiences.
+        </p>
+        <div class="text-xs text-zinc-400">Oran, Algeria · CET · adiimos.com</div>
+      </div>
+
       <div>
-        <div class="font-extrabold tracking-[0.18em] text-base">ADIIMOS</div>
-        <div class="text-xs text-zinc-500 mt-1">Engineering &amp; Entertainment Group</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-obsidian mb-4" data-i18n="footer.quick">Quick Links</div>
+        <ul class="space-y-2.5 text-sm text-zinc-600">
+          <li><a href="#capabilities" class="hover:text-obsidian transition" data-i18n="nav.capabilities">Capabilities</a></li>
+          <li><a href="#portfolio" class="hover:text-obsidian transition" data-i18n="nav.portfolio">Portfolio</a></li>
+          <li><a href="#process" class="hover:text-obsidian transition" data-i18n="nav.process">Process</a></li>
+          <li><a href="#insights" class="hover:text-obsidian transition" data-i18n="nav.insights">Insights</a></li>
+          <li><a href="#faq" class="hover:text-obsidian transition" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
       </div>
-      <div class="flex flex-wrap gap-6 text-xs font-medium text-zinc-600">
-        <a href="#divisions" class="hover:text-obsidian">Divisions</a>
-        <a href="#capabilities" class="hover:text-obsidian">Capabilities</a>
-        <a href="#projects" class="hover:text-obsidian">Projects</a>
-        <a href="#faq" class="hover:text-obsidian">FAQ</a>
-        <a href="#contact" class="hover:text-obsidian">Contact</a>
+
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-obsidian mb-4" data-i18n="footer.divs">Divisions</div>
+        <ul class="space-y-2.5 text-sm text-zinc-600">
+          <li><a href="#divisions" class="hover:text-obsidian transition">ADIIMOS Engineering</a></li>
+          <li><a href="#divisions" class="hover:text-obsidian transition">ADIIMOS Entertainment</a></li>
+          <li><a href="#standards" class="hover:text-obsidian transition" data-i18n="nav.standards">Standards</a></li>
+        </ul>
       </div>
-      <div class="text-xs text-zinc-400">
-        © <span id="year"></span> ADIIMOS Group. All rights reserved.
+
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-obsidian mb-4" data-i18n="footer.legal">Contact &amp; Legal</div>
+        <ul class="space-y-2.5 text-sm text-zinc-600">
+          <li><a href="mailto:contact@adiimos.com" class="hover:text-obsidian transition">contact@adiimos.com</a></li>
+          <li><a href="https://github.com/ADIIMOS" target="_blank" rel="noopener" class="hover:text-obsidian transition">GitHub (@ADIIMOS)</a></li>
+          <li class="text-xs text-zinc-400 pt-2">All project showcases and brand assets are owned by ADIIMOS Group.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-zinc-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-zinc-500">
+        <div>&copy; <span id="year"></span> ADIIMOS Engineering &amp; Entertainment Group. All rights reserved.</div>
+        <div>Hosted on GitHub Pages</div>
       </div>
     </div>
   </footer>
 
+  <!-- Back to Top Button -->
+  <button id="back-to-top" type="button" aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-obsidian text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:bg-slateink">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+  </button>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast fixed bottom-6 left-6 z-50 px-5 py-3 rounded-full bg-obsidian text-white text-xs font-semibold shadow-xl"></div>
+
+  <!-- Case Study Modal -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="modal-panel bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-zinc-200 relative">
+      <button type="button" data-close-modal="project-modal" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-mist text-zinc-600 hover:text-obsidian flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div class="flex flex-wrap items-center gap-2 mb-4 pr-10">
+        <span id="pm-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-obsidian text-white"></span>
+        <span id="pm-status" class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200"></span>
+      </div>
+      <h3 id="pm-title" class="text-2xl sm:text-3xl font-bold text-obsidian mb-5"></h3>
+      <div class="space-y-4 text-sm text-zinc-600 leading-relaxed">
+        <div><strong class="text-obsidian uppercase text-xs tracking-wider block mb-1">Problem</strong><p id="pm-problem"></p></div>
+        <div><strong class="text-obsidian uppercase text-xs tracking-wider block mb-1">Solution</strong><p id="pm-solution"></p></div>
+        <div><strong class="text-obsidian uppercase text-xs tracking-wider block mb-1">Measurable Outcome</strong><p id="pm-outcome" class="text-emerald-700 font-medium"></p></div>
+      </div>
+      <div class="mt-6 pt-5 border-t border-zinc-100">
+        <strong class="text-zinc-400 uppercase text-xs tracking-wider block mb-2.5">Tech Stack</strong>
+        <div id="pm-stack" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="flex justify-end gap-3 mt-7">
+        <button type="button" data-close-modal="project-modal" class="px-5 py-2.5 rounded-full border border-zinc-300 text-sm font-semibold text-zinc-700 hover:border-obsidian transition">Close</button>
+        <button id="pm-inquire-btn" type="button" class="px-6 py-2.5 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-slateink transition">Discuss Similar Scope</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Division Spec Modal -->
+  <div id="division-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="modal-panel bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-zinc-200 relative">
+      <button type="button" data-close-modal="division-modal" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-mist text-zinc-600 hover:text-obsidian flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div id="dm-eyebrow" class="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-2"></div>
+      <h3 id="dm-title" class="text-2xl font-bold text-obsidian mb-3"></h3>
+      <p id="dm-summary" class="text-sm text-zinc-600 leading-relaxed mb-5"></p>
+      <div class="mb-5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Services &amp; Deliverables</h4>
+        <ul id="dm-points" class="space-y-1.5 text-sm text-zinc-700"></ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Primary Tools</h4>
+        <div id="dm-tools" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="flex justify-end gap-3 mt-7">
+        <button type="button" data-close-modal="division-modal" class="px-5 py-2.5 rounded-full border border-zinc-300 text-sm font-semibold text-zinc-700 hover:border-obsidian transition">Close</button>
+        <button id="dm-inquire-btn" type="button" class="px-6 py-2.5 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-slateink transition">Contact Division</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insight Reader Modal -->
+  <div id="insight-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="modal-panel bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-zinc-200 relative">
+      <button type="button" data-close-modal="insight-modal" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-mist text-zinc-600 hover:text-obsidian flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div id="im-meta" class="text-xs font-mono text-zinc-400 mb-2"></div>
+      <h3 id="im-title" class="text-2xl font-bold text-obsidian mb-4"></h3>
+      <div id="im-body" class="space-y-4 text-sm text-zinc-600 leading-relaxed"></div>
+      <div class="flex justify-end mt-7">
+        <button type="button" data-close-modal="insight-modal" class="px-5 py-2.5 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-slateink transition">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Mobile menu
-    const btn = document.getElementById('menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    btn?.addEventListener('click', () => menu.classList.toggle('hidden'));
+      // Toast helper
+      const toastEl = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
 
-    // Project filters
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-    filterButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        const filter = button.getAttribute('data-filter');
-        filterButtons.forEach(b => {
-          b.classList.remove('bg-obsidian', 'text-white');
-          b.classList.add('border', 'border-zinc-300', 'text-zinc-700');
-        });
-        button.classList.add('bg-obsidian', 'text-white');
-        button.classList.remove('border', 'border-zinc-300', 'text-zinc-700');
+      // 1. i18n EN / FR
+      const i18n = {
+        en: {
+          'brand.sub': 'GROUP',
+          'nav.divisions': 'Divisions',
+          'nav.capabilities': 'Capabilities',
+          'nav.portfolio': 'Portfolio',
+          'nav.process': 'Process',
+          'nav.standards': 'Standards',
+          'nav.insights': 'Insights',
+          'nav.faq': 'FAQ',
+          'nav.contact': 'Contact',
+          'hero.badge': 'ADIIMOS Group · adiimos.com · Available for 2027 Mandates',
+          'hero.title': 'Precision engineering meets bold entertainment.',
+          'hero.desc': 'ADIIMOS Group engineers dependable industrial systems, custom mobile/desktop software, and thermal-stress analyses alongside sharp visual identity, stagecraft, and interactive digital media.',
+          'hero.ctaPrimary': 'Explore Case Studies',
+          'hero.ctaSecondary': 'Build a Project Brief',
+          'hero.cardTag': 'ENGINEERING & ENTERTAINMENT',
+          'kpi.1': 'Divisions',
+          'kpi.2': 'Core Disciplines',
+          'kpi.3': 'Turnkey Delivery',
+          'kpi.4': 'Global Reach',
+          'divisions.eyebrow': 'Structure',
+          'divisions.title': 'Two pillars, one standard.',
+          'div.specsBtn': 'Expand Spec Sheet',
+          'cap.eyebrow': 'Capabilities Matrix',
+          'cap.title': 'Six disciplines engineered for scale.',
+          'port.eyebrow': 'Portfolio & Case Studies',
+          'port.title': 'Selected engineering & creative work',
+          'port.all': 'All (6)',
+          'port.eng': 'Engineering',
+          'port.soft': 'Software',
+          'port.ent': 'Entertainment',
+          'proc.eyebrow': 'Delivery Process',
+          'proc.title': 'Four phases. Zero guesswork.',
+          'proc.cta': 'Initiate Phase 01',
+          'std.eyebrow': 'Why ADIIMOS',
+          'std.title': 'Standards & quality bar.',
+          'ins.eyebrow': 'Insights & Dispatches',
+          'ins.title': 'Notes from the group.',
+          'faq.title': 'Frequently asked questions',
+          'contact.eyebrow': 'Contact & Brief Builder',
+          'contact.title': 'Start a project with ADIIMOS.',
+          'est.title': 'Quick Project Brief Builder',
+          'est.apply': 'Copy Brief into Contact Form ↓',
+          'form.send': 'Validate & Send Brief'
+        },
+        fr: {
+          'brand.sub': 'GROUPE',
+          'nav.divisions': 'Divisions',
+          'nav.capabilities': 'Savoir-faire',
+          'nav.portfolio': 'Portfolio',
+          'nav.process': 'Processus',
+          'nav.standards': 'Standards',
+          'nav.insights': 'Actualités',
+          'nav.faq': 'FAQ',
+          'nav.contact': 'Contact',
+          'hero.badge': 'Groupe ADIIMOS · adiimos.com · Disponible pour 2027',
+          'hero.title': "L'ingénierie de précision rencontre le divertissement audacieux.",
+          'hero.desc': "Le groupe ADIIMOS conçoit des systèmes industriels fiables, des logiciels mobiles/desktop et des analyses FEA thermo-mécaniques aux côtés d'identités visuelles, scénographies et médias numériques.",
+          'hero.ctaPrimary': 'Voir les études de cas',
+          'hero.ctaSecondary': 'Créer un brief projet',
+          'hero.cardTag': 'INGÉNIERIE & DIVERTISSEMENT',
+          'kpi.1': 'Divisions',
+          'kpi.2': 'Disciplines clés',
+          'kpi.3': 'Livraison clé en main',
+          'kpi.4': 'Portée mondiale',
+          'divisions.eyebrow': 'Structure',
+          'divisions.title': 'Deux piliers, un seul standard.',
+          'div.specsBtn': 'Fiche technique',
+          'cap.eyebrow': 'Matrice de savoir-faire',
+          'cap.title': 'Six disciplines conçues pour performer.',
+          'port.eyebrow': 'Portfolio & Études de cas',
+          'port.title': 'Projets techniques et créatifs sélectionnés',
+          'port.all': 'Tout (6)',
+          'port.eng': 'Ingénierie',
+          'port.soft': 'Logiciel',
+          'port.ent': 'Divertissement',
+          'proc.eyebrow': 'Processus de livraison',
+          'proc.title': 'Quatre phases. Zéro improvisation.',
+          'proc.cta': 'Démarrer la phase 01',
+          'std.eyebrow': 'Pourquoi ADIIMOS',
+          'std.title': 'Standards et exigence qualité.',
+          'ins.eyebrow': 'Actualités & Notes',
+          'ins.title': 'Les notes du groupe.',
+          'faq.title': 'Questions fréquentes',
+          'contact.eyebrow': 'Contact & Brief',
+          'contact.title': 'Lancez un projet avec ADIIMOS.',
+          'est.title': 'Constructeur rapide de brief',
+          'est.apply': 'Copier dans le formulaire ↓',
+          'form.send': 'Valider & envoyer'
+        }
+      };
 
-        projectCards.forEach(card => {
-          const cat = card.getAttribute('data-category');
-          if (filter === 'all' || cat === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
+      let currentLang = 'en';
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLang = btn.dataset.lang;
+          document.documentElement.lang = currentLang;
+          const dict = i18n[currentLang];
+          document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) el.textContent = dict[key];
+          });
+          document.querySelectorAll('.lang-btn').forEach(b => {
+            const active = b.dataset.lang === currentLang;
+            b.classList.toggle('bg-obsidian', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('text-zinc-600', !active);
+          });
+          showToast(currentLang === 'fr' ? 'Langue : Français' : 'Language: English');
         });
       });
-    });
 
-    // Contact form preview
-    document.getElementById('contact-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('form-status').classList.remove('hidden');
-      e.target.reset();
+      // 2. Portfolio Data
+      const projects = [
+        {
+          id: 'shift-app',
+          cats: ['software', 'engineering'],
+          division: 'ADIIMOS Engineering',
+          badge: 'Software · Mobile',
+          status: 'Active',
+          title: 'Shift & Production Manager',
+          short: 'Kotlin & Jetpack Compose Android app for tracking line output, anomalies, and shift handovers.',
+          problem: 'Paper-based shift logs caused delayed anomaly escalation and inconsistent handover data across rotations.',
+          solution: 'Designed an offline-first Android app in Kotlin & Jetpack Compose with quick startup checklists, output logging, and instant shift summaries.',
+          outcome: 'Reduced shift handover reporting time by ~60% with structured, searchable digital logs.',
+          stack: ['Kotlin', 'Jetpack Compose', 'Room DB', 'Material 3']
+        },
+        {
+          id: 'ops-suite',
+          cats: ['software', 'engineering'],
+          division: 'ADIIMOS Engineering',
+          badge: 'Software · Desktop',
+          status: 'Production',
+          title: 'Operations & Maintenance Suite',
+          short: 'Role-based desktop application in Python & PySide6 for logs, downtime tracking, and PDF exports.',
+          problem: 'Maintenance teams needed a fast, zero-latency desktop tool capable of working offline on shop-floor PCs.',
+          solution: 'Engineered a modular Python/PySide6 suite backed by SQLite with dark/light modes and one-click CSV/PDF shift reporting.',
+          outcome: 'Streamlined preventive maintenance tracking and unified machine history in a single interface.',
+          stack: ['Python', 'PySide6', 'SQLite', 'PDF Export']
+        },
+        {
+          id: 'thermal-fea',
+          cats: ['engineering'],
+          division: 'ADIIMOS Engineering',
+          badge: 'Engineering · FEA',
+          status: 'Completed',
+          title: '3D Thermal-Stress FEA Frame Analysis',
+          short: 'Coupled finite-element evaluation comparing structural alloys and composites under thermal load.',
+          problem: 'Identifying weight-saving frame materials without risking thermal deformation or stress concentrations.',
+          solution: 'Built 3D coupled thermal-structural FEA models evaluating peak stress, expansion, and safety factors across candidate alloys.',
+          outcome: 'Delivered a clear material trade matrix guiding optimal stiffness-to-weight selection before machining.',
+          stack: ['3D CAD', 'FEA', 'Thermal Modeling', 'Materials']
+        },
+        {
+          id: 'visual-id',
+          cats: ['entertainment'],
+          division: 'ADIIMOS Entertainment',
+          badge: 'Entertainment · Brand',
+          status: 'Live',
+          title: 'ADIIMOS Visual Identity System',
+          short: 'Minimalist triangular monogram, typography hierarchy, and monochrome web design system.',
+          problem: 'Establishing an unmistakable brand mark legible at both favicon scale and large-format stage backdrops.',
+          solution: 'Crafted the geometric triangular "A" monogram paired with Inter typography and strict obsidian/white design tokens.',
+          outcome: '100% consistent visual identity across adiimos.com, documentation, and digital releases.',
+          stack: ['Vector SVG', 'Typography', 'Design Tokens', 'Tailwind CSS']
+        },
+        {
+          id: 'stage-concepts',
+          cats: ['entertainment'],
+          division: 'ADIIMOS Entertainment',
+          badge: 'Entertainment · Stage',
+          status: 'Concept',
+          title: 'Live Stage & Lighting Concepts',
+          short: 'Modular truss geometry, lighting lookbooks, and synchronized cue plans for live events.',
+          problem: 'Live events require scalable stage layouts that maintain strong visual impact across varying venue sizes.',
+          solution: 'Developed modular staging blocks pairing clean architectural trusses with high-contrast LED beam and wash cues.',
+          outcome: 'Ready-to-deploy production blueprints minimizing rigging complexity while maximizing visual presence.',
+          stack: ['Stage Plots', 'Lighting Cues', 'Pre-Viz', 'Show Direction']
+        },
+        {
+          id: 'digital-media',
+          cats: ['entertainment', 'software'],
+          division: 'ADIIMOS Entertainment',
+          badge: 'Entertainment · Media',
+          status: 'Ongoing',
+          title: 'Interactive Digital Media Releases',
+          short: 'Campaign teasers, editorial artwork, and ultra-fast static launch pages hosted on GitHub Pages.',
+          problem: 'Modern launches need cohesive storytelling across social clips and responsive web hubs without heavy CMS bloat.',
+          solution: 'Combined custom visual direction with single-file interactive HTML launch pages deployed globally via HTTPS.',
+          outcome: 'Instant page loads (<1s), zero hosting cost, and cohesive cross-platform launch aesthetics.',
+          stack: ['Motion Assets', 'Static Web', 'Tailwind CSS', 'GitHub Pages']
+        }
+      ];
+
+      const projectsGrid = document.getElementById('projects-grid');
+      function renderProjects(filter = 'all') {
+        const list = filter === 'all' ? projects : projects.filter(p => p.cats.includes(filter));
+        projectsGrid.innerHTML = list.map(p => {
+          const darkBadge = p.cats.includes('entertainment') && !p.cats.includes('engineering');
+          return `
+            <article data-pid="${p.id}" tabindex="0" role="button"
+              class="project-card group cursor-pointer p-6 sm:p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian hover:shadow-md transition-all flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-obsidian">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${darkBadge ? 'bg-obsidian text-white' : 'bg-mist text-zinc-700 border border-zinc-200'}">${p.badge}</span>
+                  <span class="text-[11px] font-medium text-zinc-400">${p.status}</span>
+                </div>
+                <h3 class="text-lg font-bold text-obsidian mb-2 group-hover:translate-x-0.5 transition-transform">${p.title}</h3>
+                <p class="text-sm text-zinc-600 leading-relaxed">${p.short}</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-zinc-100 flex items-center justify-between text-xs">
+                <span class="text-zinc-400 truncate pr-2">${p.stack.slice(0, 3).join(' · ')}</span>
+                <span class="font-semibold text-obsidian shrink-0">Case Study →</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        projectsGrid.querySelectorAll('.project-card').forEach(card => {
+          const open = () => openProjectModal(card.dataset.pid);
+          card.addEventListener('click', open);
+          card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+        });
+      }
+
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      function setFilter(f) {
+        filterBtns.forEach(b => {
+          const active = b.dataset.filter === f;
+          b.classList.toggle('bg-obsidian', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-zinc-300', !active);
+          b.classList.toggle('text-zinc-700', !active);
+        });
+        renderProjects(f);
+      }
+      filterBtns.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter)));
+      document.querySelectorAll('[data-jump-filter]').forEach(l => l.addEventListener('click', () => setFilter(l.dataset.jumpFilter)));
+      renderProjects('all');
+
+      // 3. Insights Data
+      const insights = [
+        {
+          id: 'ins-1',
+          date: 'DEC 2026 · ENGINEERING',
+          title: 'Why offline-first matters on the factory floor',
+          excerpt: 'Designing Android and desktop tools that never lose shift data when Wi-Fi drops.',
+          body: [
+            'Industrial environments rarely guarantee uninterrupted connectivity. When a production line hits a snag, supervisors need logging tools that respond immediately—not loading spinners.',
+            'At ADIIMOS Engineering, our mobile (Kotlin/Compose) and desktop (Python/PySide6) architectures treat local storage as the primary source of truth, syncing cleanly when connectivity returns.'
+          ]
+        },
+        {
+          id: 'ins-2',
+          date: 'NOV 2026 · SIMULATION',
+          title: 'Using thermal-stress FEA before cutting metal',
+          excerpt: 'How early coupled simulations save fabrication iterations and optimize stiffness.',
+          body: [
+            'Physical prototyping is valuable, but testing every alloy and geometry variation in the shop is slow and expensive.',
+            'Coupled thermal-structural FEA lets teams visualize stress hotspots and thermal expansion early, narrowing down to the right frame design before a single part is machined.'
+          ]
+        },
+        {
+          id: 'ins-3',
+          date: 'OCT 2026 · BRAND',
+          title: 'Monochrome systems: clarity across web and stage',
+          excerpt: 'Building a sharp obsidian-and-white visual language that scales anywhere.',
+          body: [
+            'A strong identity does not rely on decorative clutter. When a triangular monogram works cleanly at 24px in a browser tab and 6 meters wide on a stage backdrop, you know the geometry is right.',
+            'High-contrast neutral palettes also ensure lighting cues, product photography, and UI elements always take center stage.'
+          ]
+        }
+      ];
+
+      document.getElementById('insights-grid').innerHTML = insights.map(i => `
+        <article data-iid="${i.id}" tabindex="0" role="button"
+          class="insight-card cursor-pointer p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between focus:outline-none">
+          <div>
+            <div class="text-[11px] font-mono text-zinc-400 mb-3">${i.date}</div>
+            <h3 class="text-lg font-bold text-obsidian mb-2">${i.title}</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">${i.excerpt}</p>
+          </div>
+          <div class="mt-6 text-xs font-semibold text-obsidian">Read dispatch →</div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.insight-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const item = insights.find(x => x.id === card.dataset.iid);
+          document.getElementById('im-meta').textContent = item.date;
+          document.getElementById('im-title').textContent = item.title;
+          document.getElementById('im-body').innerHTML = item.body.map(p => `<p>${p}</p>`).join('');
+          openModal('insight-modal');
+        });
+      });
+
+      // 4. Division Spec Modals
+      const divisions = {
+        engineering: {
+          eyebrow: 'Division 01 · ADIIMOS Group',
+          title: 'ADIIMOS Engineering',
+          division: 'ADIIMOS Engineering',
+          summary: 'Practical industrial engineering, thermal-stress FEA, and modern mobile/desktop software built for reliability under real operational constraints.',
+          points: ['Android apps (Kotlin, Jetpack Compose, Room)', 'Desktop suites (Python, PySide6, SQLite)', '3D CAD & coupled thermal-stress FEA', 'Shift tracking & maintenance workflows'],
+          tools: ['Kotlin', 'Python', 'PySide6', 'CAD', 'FEA', 'SQLite']
+        },
+        entertainment: {
+          eyebrow: 'Division 02 · ADIIMOS Group',
+          title: 'ADIIMOS Entertainment',
+          division: 'ADIIMOS Entertainment',
+          summary: 'High-contrast creative direction, minimalist identity systems, modular live stagecraft, and fast interactive digital media launches.',
+          points: ['Geometric monograms & typography systems', 'Modular stage plots & lighting cue sheets', 'Launch campaigns & motion assets', 'Static high-speed web experiences'],
+          tools: ['Vector SVG', 'Tailwind CSS', 'Stage Direction', 'Lighting Design']
+        }
+      };
+
+      let modalDiv = 'ADIIMOS Engineering';
+      function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+      function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+
+      function openProjectModal(pid) {
+        const p = projects.find(x => x.id === pid);
+        modalDiv = p.division;
+        document.getElementById('pm-badge').textContent = p.badge;
+        document.getElementById('pm-status').textContent = p.status;
+        document.getElementById('pm-title').textContent = p.title;
+        document.getElementById('pm-problem').textContent = p.problem;
+        document.getElementById('pm-solution').textContent = p.solution;
+        document.getElementById('pm-outcome').textContent = p.outcome;
+        document.getElementById('pm-stack').innerHTML = p.stack.map(s => `<span class="px-2.5 py-1 rounded-lg bg-mist border border-zinc-200 text-xs font-medium text-zinc-700">${s}</span>`).join('');
+        openModal('project-modal');
+      }
+
+      document.querySelectorAll('[data-division-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = divisions[btn.dataset.divisionModal];
+          modalDiv = d.division;
+          document.getElementById('dm-eyebrow').textContent = d.eyebrow;
+          document.getElementById('dm-title').textContent = d.title;
+          document.getElementById('dm-summary').textContent = d.summary;
+          document.getElementById('dm-points').innerHTML = d.points.map(pt => `<li class="flex gap-2"><span class="font-bold text-obsidian">•</span><span>${pt}</span></li>`).join('');
+          document.getElementById('dm-tools').innerHTML = d.tools.map(t => `<span class="px-2.5 py-1 rounded-lg bg-mist border border-zinc-200 text-xs font-medium">${t}</span>`).join('');
+          openModal('division-modal');
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
+      document.querySelectorAll('.modal-backdrop').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg) closeModal(bg.id); }));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') ['project-modal', 'division-modal', 'insight-modal'].forEach(closeModal); });
+
+      function routeToContact(div) {
+        closeModal('project-modal');
+        closeModal('division-modal');
+        document.getElementById('cf-division').value = div;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('cf-name').focus(), 550);
+      }
+      document.getElementById('pm-inquire-btn').addEventListener('click', () => routeToContact(modalDiv));
+      document.getElementById('dm-inquire-btn').addEventListener('click', () => routeToContact(modalDiv));
+
+      // 5. Process Timeline
+      const phaseNotes = [
+        'Technical brief, feasibility matrix, timeline breakdown, and success metrics.',
+        'System blueprint, UI wireframes, CAD concept, or modular stage layout deck.',
+        'Working prototype, FEA validation results, or rehearsed visual cue build.',
+        'Clean production deployment, full documentation, and handover support.'
+      ];
+      const stepBtns = document.querySelectorAll('.process-step');
+      stepBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.step);
+          stepBtns.forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('border-white', on);
+            b.classList.toggle('bg-white/10', on);
+            b.classList.toggle('border-zinc-800', !on);
+            b.classList.toggle('bg-white/[0.02]', !on);
+          });
+          document.getElementById('step-detail-label').textContent = `PHASE 0${i + 1} — DELIVERABLE`;
+          document.getElementById('step-detail-text').textContent = phaseNotes[i];
+        });
+      });
+
+      // 6. FAQ Accordion
+      document.querySelectorAll('.faq-toggle').forEach(t => {
+        t.addEventListener('click', () => {
+          const item = t.closest('.faq-item');
+          const open = item.getAttribute('data-open') === 'true';
+          document.querySelectorAll('.faq-item').forEach(i => i.setAttribute('data-open', 'false'));
+          item.setAttribute('data-open', open ? 'false' : 'true');
+        });
+      });
+
+      // 7. Mobile Drawer
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => { drawer.classList.remove('hidden'); document.body.style.overflow = 'hidden'; });
+      const closeDrawer = () => { drawer.classList.add('hidden'); document.body.style.overflow = ''; };
+      document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+      document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', closeDrawer));
+
+      // 8. Project Brief Builder / Estimator
+      const selectedScopes = new Map();
+      const estTimeline = document.getElementById('est-timeline');
+      document.querySelectorAll('.est-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const label = chip.dataset.label;
+          const weeks = Number(chip.dataset.weeks);
+          if (selectedScopes.has(label)) {
+            selectedScopes.delete(label);
+            chip.classList.remove('bg-obsidian', 'text-white', 'border-obsidian');
+            chip.classList.add('border-zinc-300', 'text-zinc-700');
+          } else {
+            selectedScopes.set(label, weeks);
+            chip.classList.add('bg-obsidian', 'text-white', 'border-obsidian');
+            chip.classList.remove('border-zinc-300', 'text-zinc-700');
+          }
+          const total = [...selectedScopes.values()].reduce((a, b) => a + b, 0);
+          estTimeline.textContent = total === 0 ? 'Est. 2–4 Weeks' : `Est. ${total}–${total + 2} Weeks`;
+        });
+      });
+
+      document.getElementById('apply-brief-btn').addEventListener('click', () => {
+        if (selectedScopes.size === 0) {
+          showToast('Select at least one scope chip first.');
+          return;
+        }
+        const scopes = [...selectedScopes.keys()];
+        document.getElementById('cf-subject').value = `Project Brief: ${scopes.slice(0, 2).join(' + ')}`;
+        document.getElementById('cf-message').value = `Selected scope items:\n- ${scopes.join('\n- ')}\nEstimated timeline: ${estTimeline.textContent}\n\nAdditional details: `;
+        showToast('Brief copied into contact form!');
+        document.getElementById('cf-name').focus();
+      });
+
+      // 9. Contact Form Validation + mailto: Fallback
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const err = document.getElementById('form-error');
+        const ok = document.getElementById('form-success');
+        err.classList.add('hidden');
+        ok.classList.add('hidden');
+
+        const name = document.getElementById('cf-name').value.trim();
+        const email = document.getElementById('cf-email').value.trim();
+        const division = document.getElementById('cf-division').value;
+        const subject = document.getElementById('cf-subject').value.trim();
+        const message = document.getElementById('cf-message').value.trim();
+
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !subject || message.length < 10) {
+          err.textContent = 'Please complete all fields with a valid email and a message of at least 10 characters.';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        const body = `Name: ${name}\nEmail: ${email}\nDivision: ${division}\n\n${message}`;
+        document.getElementById('mailto-launch').href = `mailto:contact@adiimos.com?subject=${encodeURIComponent(`[${division}] ${subject}`)}&body=${encodeURIComponent(body)}`;
+        ok.classList.remove('hidden');
+        showToast('Brief validated & ready to send!');
+      });
+
+      // 10. Scroll Reveal, Active Nav, Back to Top & KPI Counters
+      const header = document.getElementById('site-header');
+      const backToTop = document.getElementById('back-to-top');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sectionIds = ['divisions', 'capabilities', 'portfolio', 'process', 'standards', 'insights', 'faq'];
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        header.classList.toggle('shadow-sm', y > 16);
+        const showTop = y > 500;
+        backToTop.classList.toggle('opacity-0', !showTop);
+        backToTop.classList.toggle('pointer-events-none', !showTop);
+        backToTop.classList.toggle('translate-y-3', !showTop);
+
+        let current = '';
+        sectionIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && y >= el.offsetTop - 140) current = id;
+        });
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${current}`));
+      });
+
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      const revealObs = new IntersectionObserver((entries, obs) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+      const counterObs = new IntersectionObserver((entries, obs) => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          const el = en.target;
+          const target = Number(el.dataset.target);
+          const start = performance.now();
+          const tick = now => {
+            const p = Math.min((now - start) / 900, 1);
+            el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          obs.unobserve(el);
+        });
+      }, { threshold: 0.5 });
+      document.querySelectorAll('.counter').forEach(c => counterObs.observe(c));
     });
   </script>
 </body>
