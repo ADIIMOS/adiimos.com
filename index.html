@@ -12,6 +12,12 @@
   <meta property="og:description" content="Precision engineering meets bold entertainment. Explore ADIIMOS Engineering & Entertainment divisions, case studies, capabilities, and insights." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://adiimos.com" />
+  <meta property="og:image" content="https://adiimos.com/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://adiimos.com/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ADIIMOS","url":"https://adiimos.com","logo":"https://adiimos.com/logo.png","email":"contact@adiimos.com","address":{"@type":"PostalAddress","addressLocality":"Oran","addressCountry":"DZ"},"sameAs":["https://github.com/ADIIMOS"]}</script>
+  <script>document.documentElement.classList.add('js')</script>
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -52,14 +58,14 @@
     }
 
     /* GPU-accelerated scroll reveal */
-    .reveal {
+    .js .reveal {
       opacity: 0;
       transform: translate3d(0, 20px, 0);
       will-change: transform, opacity;
       transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
                   transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .reveal.visible {
+    .js .reveal.visible {
       opacity: 1;
       transform: translate3d(0, 0, 0);
       will-change: auto;
@@ -115,11 +121,11 @@
     /* GPU-accelerated modal transitions */
     .modal-backdrop {
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      will-change: opacity;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.22s ease, visibility 0s linear 0.22s;
     }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
     .modal-panel {
       transform: translate3d(0, 16px, 0) scale(0.98);
       will-change: transform;
@@ -136,19 +142,31 @@
     }
     .toast.show { transform: translate3d(0, 0, 0); opacity: 1; }
 
-    /* Respect reduced motion settings */
+    /* Layout and focus */
+    section[id] { scroll-margin-top: 4rem; }
+    :focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; }
+    .skip-link { position: fixed; top: -5rem; left: 1rem; z-index: 100; background: #111317; color: #fff; padding: .6rem 1rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+    .skip-link:focus { top: .75rem; }
+
+    /* Polish */
+    #progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: linear-gradient(90deg, #111317, #6366f1); transform-origin: left; transform: scaleX(0); }
+    .headline { background: linear-gradient(105deg, #111317 45%, #4f46e5); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+    .spot { position: relative; isolation: isolate; }
+    .spot::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(99,102,241,.10), transparent 70%); }
+    @media (hover: hover) { .spot:hover::before { opacity: 1; } }
+
+    /* Respect reduced motion settings (no forced opacity: closed dialogs stay hidden) */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .marquee-track { animation: none; }
-      .reveal, .modal-panel, .modal-backdrop, .toast {
-        transition: none !important;
-        transform: none !important;
-        opacity: 1 !important;
-      }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body class="bg-white text-obsidian font-sans antialiased selection:bg-obsidian selection:text-white">
+  <a href="#top" class="skip-link">Skip to content</a>
+  <div id="progress" aria-hidden="true"></div>
 
   <!-- Sticky Glassmorphic Header -->
   <header id="site-header" class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-zinc-200/80 transition-shadow duration-300">
@@ -181,7 +199,7 @@
           Contact
         </a>
 
-        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="xl:hidden p-2 rounded-lg text-zinc-700 hover:bg-mist transition">
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu" class="xl:hidden p-2 rounded-lg text-zinc-700 hover:bg-mist transition">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -233,7 +251,7 @@
             <span data-i18n="hero.badge">ADIIMOS Group · adiimos.com · Available for 2027 Mandates</span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-obsidian" data-i18n="hero.title">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] headline" data-i18n="hero.title">
             Precision engineering meets bold entertainment.
           </h1>
 
@@ -303,15 +321,15 @@
       <div class="border-t border-zinc-200/80 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center lg:text-left">
           <div>
-            <div class="text-3xl font-extrabold text-obsidian tabular-nums"><span class="counter" data-target="2">0</span></div>
+            <div class="text-3xl font-extrabold text-obsidian tabular-nums"><span class="counter" data-target="2">2</span></div>
             <div class="text-xs font-medium uppercase tracking-wider text-zinc-500 mt-1" data-i18n="kpi.1">Divisions</div>
           </div>
           <div>
-            <div class="text-3xl font-extrabold text-obsidian tabular-nums"><span class="counter" data-target="7">0</span>+</div>
+            <div class="text-3xl font-extrabold text-obsidian tabular-nums"><span class="counter" data-target="7">7</span>+</div>
             <div class="text-xs font-medium uppercase tracking-wider text-zinc-500 mt-1" data-i18n="kpi.2">Core Disciplines</div>
           </div>
           <div>
-            <div class="text-3xl font-extrabold text-obsidian tabular-nums"><span class="counter" data-target="100">0</span>%</div>
+            <div class="text-3xl font-extrabold text-obsidian tabular-nums"><span class="counter" data-target="100">100</span>%</div>
             <div class="text-xs font-medium uppercase tracking-wider text-zinc-500 mt-1" data-i18n="kpi.3">Turnkey Delivery</div>
           </div>
           <div>
@@ -330,7 +348,7 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-8">
-        <article class="reveal p-8 sm:p-10 rounded-3xl border border-zinc-200 bg-white hover:border-obsidian transition-all duration-300 flex flex-col justify-between shadow-sm">
+        <article class="reveal spot p-8 sm:p-10 rounded-3xl border border-zinc-200 bg-white hover:border-obsidian transition-all duration-300 flex flex-col justify-between shadow-sm">
           <div>
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">
               <span class="w-2 h-2 rounded-full bg-obsidian"></span>
@@ -356,7 +374,7 @@
           </div>
         </article>
 
-        <article class="reveal p-8 sm:p-10 rounded-3xl border border-obsidian bg-obsidian text-white flex flex-col justify-between shadow-sm">
+        <article class="reveal spot p-8 sm:p-10 rounded-3xl border border-obsidian bg-obsidian text-white flex flex-col justify-between shadow-sm">
           <div>
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">
               <span class="w-2 h-2 rounded-full bg-white"></span>
@@ -393,7 +411,7 @@
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+          <div class="reveal spot p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
@@ -410,7 +428,7 @@
             </div>
           </div>
 
-          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+          <div class="reveal spot p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
@@ -427,7 +445,7 @@
             </div>
           </div>
 
-          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+          <div class="reveal spot p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
@@ -444,7 +462,7 @@
             </div>
           </div>
 
-          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+          <div class="reveal spot p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
@@ -461,7 +479,7 @@
             </div>
           </div>
 
-          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+          <div class="reveal spot p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
@@ -478,7 +496,7 @@
             </div>
           </div>
 
-          <div class="reveal p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
+          <div class="reveal spot p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-11 h-11 rounded-xl bg-obsidian text-white flex items-center justify-center">
@@ -506,7 +524,7 @@
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="port.title">Selected engineering &amp; creative work</h2>
         </div>
 
-        <div class="flex flex-wrap gap-2" id="filter-tabs" role="tablist" aria-label="Filter case studies">
+        <div class="flex flex-wrap gap-2" id="filter-tabs" role="group" aria-label="Filter case studies">
           <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-white transition" data-i18n="port.all">All (6)</button>
           <button type="button" data-filter="engineering" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-300 text-zinc-700 hover:border-obsidian transition" data-i18n="port.eng">Engineering</button>
           <button type="button" data-filter="software" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-300 text-zinc-700 hover:border-obsidian transition" data-i18n="port.soft">Software</button>
@@ -571,19 +589,19 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="reveal p-8 rounded-3xl border border-zinc-200 bg-white">
+        <div class="reveal spot p-8 rounded-3xl border border-zinc-200 bg-white">
           <div class="text-xs font-mono text-zinc-400 mb-4">STANDARD / 01</div>
           <h3 class="text-xl font-bold mb-3" data-i18n="std.1.t">Precision</h3>
           <p class="text-sm text-zinc-600 leading-relaxed" data-i18n="std.1.d">Every load calculation, software state, and typographic grid is verified intentionally—built to perform reliably under real-world pressure.</p>
         </div>
 
-        <div class="reveal p-8 rounded-3xl border border-zinc-200 bg-mist">
+        <div class="reveal spot p-8 rounded-3xl border border-zinc-200 bg-mist">
           <div class="text-xs font-mono text-zinc-400 mb-4">STANDARD / 02</div>
           <h3 class="text-xl font-bold mb-3" data-i18n="std.2.t">Speed</h3>
           <p class="text-sm text-zinc-600 leading-relaxed" data-i18n="std.2.d">Lean direct execution with zero agency bloat. Fast iteration cycles move projects cleanly from initial brief to live deployment.</p>
         </div>
 
-        <div class="reveal p-8 rounded-3xl border border-obsidian bg-obsidian text-white">
+        <div class="reveal spot p-8 rounded-3xl border border-obsidian bg-obsidian text-white">
           <div class="text-xs font-mono text-zinc-400 mb-4">STANDARD / 03</div>
           <h3 class="text-xl font-bold mb-3" data-i18n="std.3.t">Minimalist Craft</h3>
           <p class="text-sm text-zinc-300 leading-relaxed" data-i18n="std.3.d">Clarity outlasts noise. We strip away unnecessary visual clutter so interfaces, hardware, and stage visuals speak immediately.</p>
@@ -719,12 +737,12 @@
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label for="cf-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5" data-i18n="form.name">Name</label>
-                <input id="cf-name" type="text" required placeholder="Your full name"
+                <input id="cf-name" type="text" autocomplete="name" required placeholder="Your full name"
                   class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian transition" />
               </div>
               <div>
                 <label for="cf-email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5" data-i18n="form.email">Email</label>
-                <input id="cf-email" type="email" required placeholder="you@company.com"
+                <input id="cf-email" type="email" autocomplete="email" required placeholder="you@company.com"
                   class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian transition" />
               </div>
             </div>
@@ -752,25 +770,26 @@
                 class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-sm focus:outline-none focus:border-obsidian transition resize-none"></textarea>
             </div>
 
-            <div id="form-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+            <div id="form-error" role="alert" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
 
             <button id="cf-submit" type="submit"
               class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-slateink transition">
-              <span data-i18n="form.send">Validate &amp; Send Brief</span>
+              <span data-i18n="form.send">Send Brief</span>
             </button>
 
             <div id="form-success" class="hidden p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-3">
               <div class="font-semibold text-sm flex items-center gap-2">
                 <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                <span data-i18n="form.successTitle">Brief validated &amp; ready to send!</span>
+                <span data-i18n="form.successTitle">Your email draft is ready</span>
               </div>
               <p class="text-xs sm:text-sm text-emerald-800" data-i18n="form.successDesc">
-                Click below to open this pre-filled message directly in your email client addressed to contact@adiimos.com.
+                If your email app did not open, use the button below, or copy the message and send it to contact@adiimos.com.
               </p>
               <a id="mailto-launch" href="mailto:contact@adiimos.com"
                 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian text-white text-xs font-semibold hover:bg-slateink transition">
                 <span data-i18n="form.openMail">Open in Email Client</span> →
               </a>
+              <button id="copy-msg-btn" type="button" class="ml-2 px-4 py-2 rounded-full border border-emerald-300 text-xs font-semibold">Copy message</button>
             </div>
           </form>
         </div>
@@ -837,10 +856,10 @@
   </button>
 
   <!-- Toast Feedback -->
-  <div id="toast" class="toast fixed bottom-6 left-6 z-50 px-5 py-3 rounded-full bg-obsidian text-white text-xs font-semibold shadow-xl"></div>
+  <div id="toast" role="status" aria-live="polite" class="toast fixed bottom-6 left-6 z-50 px-5 py-3 rounded-full bg-obsidian text-white text-xs font-semibold shadow-xl"></div>
 
   <!-- Case Study Modal -->
-  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pm-title">
     <div class="modal-panel bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-zinc-200 relative">
       <button type="button" data-close-modal="project-modal" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-mist text-zinc-600 hover:text-obsidian flex items-center justify-center">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -867,7 +886,7 @@
   </div>
 
   <!-- Division Spec Modal -->
-  <div id="division-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="division-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="dm-title">
     <div class="modal-panel bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-zinc-200 relative">
       <button type="button" data-close-modal="division-modal" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-mist text-zinc-600 hover:text-obsidian flex items-center justify-center">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -891,7 +910,7 @@
   </div>
 
   <!-- Insight Reader Modal -->
-  <div id="insight-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="insight-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="im-title">
     <div class="modal-panel bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-zinc-200 relative">
       <button type="button" data-close-modal="insight-modal" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-mist text-zinc-600 hover:text-obsidian flex items-center justify-center">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -912,124 +931,297 @@
       const toastEl = document.getElementById('toast');
       let toastTimer;
       function showToast(msg) {
-        toastEl.textContent = msg;
+        toastEl.textContent = tr(msg);
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
       }
 
-      const i18n = {
-        en: {
-          'brand.sub': 'GROUP',
-          'nav.divisions': 'Divisions',
-          'nav.capabilities': 'Capabilities',
-          'nav.portfolio': 'Portfolio',
-          'nav.process': 'Process',
-          'nav.standards': 'Standards',
-          'nav.insights': 'Insights',
-          'nav.faq': 'FAQ',
-          'nav.contact': 'Contact',
-          'hero.badge': 'ADIIMOS Group · adiimos.com · Available for 2027 Mandates',
-          'hero.title': 'Precision engineering meets bold entertainment.',
-          'hero.desc': 'ADIIMOS Group engineers dependable industrial systems, custom mobile/desktop software, and thermal-stress analyses alongside sharp visual identity, stagecraft, and interactive digital media.',
-          'hero.ctaPrimary': 'Explore Case Studies',
-          'hero.ctaSecondary': 'Build a Project Brief',
-          'hero.cardTag': 'ENGINEERING & ENTERTAINMENT',
-          'kpi.1': 'Divisions',
-          'kpi.2': 'Core Disciplines',
-          'kpi.3': 'Turnkey Delivery',
-          'kpi.4': 'Global Reach',
-          'divisions.eyebrow': 'Structure',
-          'divisions.title': 'Two pillars, one standard.',
-          'div.specsBtn': 'Expand Spec Sheet',
-          'cap.eyebrow': 'Capabilities Matrix',
-          'cap.title': 'Six disciplines engineered for scale.',
-          'port.eyebrow': 'Portfolio & Case Studies',
-          'port.title': 'Selected engineering & creative work',
-          'port.all': 'All (6)',
-          'port.eng': 'Engineering',
-          'port.soft': 'Software',
-          'port.ent': 'Entertainment',
-          'proc.eyebrow': 'Delivery Process',
-          'proc.title': 'Four phases. Zero guesswork.',
-          'proc.cta': 'Initiate Phase 01',
-          'std.eyebrow': 'Why ADIIMOS',
-          'std.title': 'Standards & quality bar.',
-          'ins.eyebrow': 'Insights & Dispatches',
-          'ins.title': 'Notes from the group.',
-          'faq.title': 'Frequently asked questions',
-          'contact.eyebrow': 'Contact & Brief Builder',
-          'contact.title': 'Start a project with ADIIMOS.',
-          'est.title': 'Quick Project Brief Builder',
-          'est.apply': 'Copy Brief into Contact Form ↓',
-          'form.send': 'Validate & Send Brief'
-        },
-        fr: {
-          'brand.sub': 'GROUPE',
-          'nav.divisions': 'Divisions',
-          'nav.capabilities': 'Savoir-faire',
-          'nav.portfolio': 'Portfolio',
-          'nav.process': 'Processus',
-          'nav.standards': 'Standards',
-          'nav.insights': 'Actualités',
-          'nav.faq': 'FAQ',
-          'nav.contact': 'Contact',
-          'hero.badge': 'Groupe ADIIMOS · adiimos.com · Disponible pour 2027',
-          'hero.title': "L'ingénierie de précision rencontre le divertissement audacieux.",
-          'hero.desc': "Le groupe ADIIMOS conçoit des systèmes industriels fiables, des logiciels mobiles/desktop et des analyses FEA thermo-mécaniques aux côtés d'identités visuelles, scénographies et médias numériques.",
-          'hero.ctaPrimary': 'Voir les études de cas',
-          'hero.ctaSecondary': 'Créer un brief projet',
-          'hero.cardTag': 'INGÉNIERIE & DIVERTISSEMENT',
-          'kpi.1': 'Divisions',
-          'kpi.2': 'Disciplines clés',
-          'kpi.3': 'Livraison clé en main',
-          'kpi.4': 'Portée mondiale',
-          'divisions.eyebrow': 'Structure',
-          'divisions.title': 'Deux piliers, un seul standard.',
-          'div.specsBtn': 'Fiche technique',
-          'cap.eyebrow': 'Matrice de savoir-faire',
-          'cap.title': 'Six disciplines conçues pour performer.',
-          'port.eyebrow': 'Portfolio & Études de cas',
-          'port.title': 'Projets techniques et créatifs sélectionnés',
-          'port.all': 'Tout (6)',
-          'port.eng': 'Ingénierie',
-          'port.soft': 'Logiciel',
-          'port.ent': 'Divertissement',
-          'proc.eyebrow': 'Processus de livraison',
-          'proc.title': 'Quatre phases. Zéro improvisation.',
-          'proc.cta': 'Démarrer la phase 01',
-          'std.eyebrow': 'Pourquoi ADIIMOS',
-          'std.title': 'Standards et exigence qualité.',
-          'ins.eyebrow': 'Actualités & Notes',
-          'ins.title': 'Les notes du groupe.',
-          'faq.title': 'Questions fréquentes',
-          'contact.eyebrow': 'Contact & Brief',
-          'contact.title': 'Lancez un projet avec ADIIMOS.',
-          'est.title': 'Constructeur rapide de brief',
-          'est.apply': 'Copier dans le formulaire ↓',
-          'form.send': 'Valider & envoyer'
-        }
+      const FR = {
+       "Skip to content": "Aller au contenu",
+       "GROUP": "GROUPE",
+       "Capabilities": "Savoir-faire",
+       "Process": "Processus",
+       "Insights": "Actualités",
+       "Open menu": "Ouvrir le menu",
+       "Close menu": "Fermer le menu",
+       "Close modal": "Fermer la fenêtre",
+       "Back to top": "Retour en haut",
+       "Primary navigation": "Navigation principale",
+       "Mobile navigation": "Navigation mobile",
+       "Language switcher": "Choix de la langue",
+       "Filter case studies": "Filtrer les études de cas",
+       "Oran, Algeria · CET · Worldwide": "Oran, Algérie · CET · Monde entier",
+       "ADIIMOS Group · adiimos.com · Available for 2027 Mandates": "Groupe ADIIMOS · adiimos.com · Disponible pour 2027",
+       "Precision engineering meets bold entertainment.": "L'ingénierie de précision rencontre le divertissement audacieux.",
+       "ADIIMOS Group engineers dependable industrial systems, custom mobile/desktop software, and thermal-stress analyses alongside sharp visual identity, stagecraft, and interactive digital media.": "Le groupe ADIIMOS conçoit des systèmes industriels fiables, des logiciels mobiles et desktop sur mesure et des analyses thermomécaniques, ainsi que des identités visuelles, des scénographies et des médias numériques interactifs.",
+       "Explore Case Studies": "Voir les études de cas",
+       "Build a Project Brief": "Créer un brief projet",
+       "ENGINEERING & ENTERTAINMENT": "INGÉNIERIE & DIVERTISSEMENT",
+       "Mechanical Engineering": "Génie mécanique",
+       "Industrial Automation": "Automatisation industrielle",
+       "Mobile & Desktop Software": "Logiciels mobiles et desktop",
+       "Thermal-Stress FEA": "Analyse thermomécanique (FEA)",
+       "Brand Identity": "Identité de marque",
+       "Stagecraft": "Scénographie",
+       "Digital Media": "Médias numériques",
+       "Core Disciplines": "Disciplines clés",
+       "Turnkey Delivery": "Livraison clé en main",
+       "Global Reach": "Portée mondiale",
+       "Two pillars, one standard.": "Deux piliers, un seul standard.",
+       "Industrial & Software Systems": "Systèmes industriels et logiciels",
+       "Mechanical engineering, industrial automation, thermal-stress FEA, and reliable mobile & desktop software built for demanding operational environments.": "Génie mécanique, automatisation industrielle, analyse thermomécanique et logiciels mobiles et desktop fiables pour les environnements exigeants.",
+       "Android (Kotlin/Compose) & Python/PySide6 apps": "Applications Android (Kotlin/Compose) et Python/PySide6",
+       "3D CAD, prototyping & thermal-stress FEA": "CAO 3D, prototypage et analyse thermomécanique",
+       "Shift tracking, maintenance logs & automation": "Suivi des postes, journaux de maintenance et automatisation",
+       "Expand Spec Sheet": "Fiche détaillée",
+       "View Engineering work →": "Voir les projets d'ingénierie →",
+       "Identity, Stagecraft & Media": "Identité, scénographie et médias",
+       "Creative direction, minimalist brand identity systems, modular live stage & lighting concepts, and high-impact digital media releases.": "Direction créative, identités de marque minimalistes, concepts modulaires de scène et d'éclairage et contenus numériques à fort impact.",
+       "Monogram, typography & design token systems": "Monogrammes, typographie et design tokens",
+       "Modular stage plots & synchronized lighting cues": "Plans de scène modulaires et éclairages synchronisés",
+       "Motion assets, teasers & interactive web launches": "Animations, teasers et lancements web interactifs",
+       "View Entertainment work →": "Voir les projets de divertissement →",
+       "Capabilities Matrix": "Nos savoir-faire",
+       "Six disciplines engineered for scale.": "Six disciplines conçues pour grandir.",
+       "Offline-first operational apps with crisp light/dark UI, role-based access, and automated reporting.": "Applications métier fonctionnant hors ligne, thème clair/sombre, accès par rôle et rapports automatisés.",
+       "• Kotlin / Jetpack Compose Android builds": "• Applications Android Kotlin / Jetpack Compose",
+       "• Python / PySide6 desktop suites": "• Suites desktop Python / PySide6",
+       "Shop-floor tracking, shift handover sheets, anomaly logging, and preventive maintenance workflows.": "Suivi d'atelier, fiches de relève, signalement d'anomalies et maintenance préventive.",
+       "• Standard operating checklists": "• Listes de contrôle standard",
+       "• Automated CSV / PDF shift exports": "• Exports CSV / PDF automatiques",
+       "Thermal-Stress FEA & CAD": "Analyse thermomécanique et CAO",
+       "Coupled structural and thermal finite-element analysis to validate materials before fabrication.": "Analyse couplée par éléments finis pour valider les matériaux avant fabrication.",
+       "• 3D meshing & load case comparison": "• Maillage 3D et comparaison des cas de charge",
+       "• Alloy & composite trade studies": "• Comparatifs alliages et composites",
+       "Brand Identity Systems": "Systèmes d'identité de marque",
+       "Minimalist geometric marks, typography hierarchies, and cohesive digital design tokens.": "Marques géométriques minimalistes, hiérarchies typographiques et design tokens cohérents.",
+       "• Vector SVG monograms & lockups": "• Monogrammes et logotypes SVG",
+       "• Web & print brand guidelines": "• Chartes graphiques web et print",
+       "Stagecraft & Lighting": "Scénographie et éclairage",
+       "Modular live-event truss geometry, lighting lookbooks, and audience-focused show cues.": "Structures de scène modulaires, ambiances lumineuses et conduites pensées pour le public.",
+       "• Stage plots & 3D pre-visualization": "• Plans de scène et prévisualisation 3D",
+       "• Synchronized lighting cue frameworks": "• Conduites d'éclairage synchronisées",
+       "Digital Media Releases": "Contenus numériques",
+       "Editorial artwork, motion teasers, and fast static launch sites built for high conversion.": "Visuels éditoriaux, teasers animés et sites de lancement rapides.",
+       "• Multi-platform launch asset packs": "• Kits de lancement multiplateformes",
+       "• Interactive web landing experiences": "• Pages d'accueil web interactives",
+       "Portfolio & Case Studies": "Portfolio et études de cas",
+       "Selected engineering & creative work": "Projets techniques et créatifs choisis",
+       "All (6)": "Tout (6)",
+       "Engineering": "Ingénierie",
+       "Software": "Logiciel",
+       "Entertainment": "Divertissement",
+       "Case Study →": "Étude de cas →",
+       "Software · Mobile": "Logiciel · Mobile",
+       "Software · Desktop": "Logiciel · Desktop",
+       "Engineering · FEA": "Ingénierie · FEA",
+       "Entertainment · Brand": "Divertissement · Marque",
+       "Entertainment · Stage": "Divertissement · Scène",
+       "Entertainment · Media": "Divertissement · Médias",
+       "Active": "Actif",
+       "Production": "En production",
+       "Completed": "Terminé",
+       "Live": "En ligne",
+       "Concept": "Concept",
+       "Ongoing": "En cours",
+       "Shift & Production Manager": "Gestion des postes et de la production",
+       "Kotlin & Jetpack Compose Android app for tracking line output, anomalies, and shift handovers.": "Application Android Kotlin & Jetpack Compose pour suivre la production, les anomalies et les relèves.",
+       "Paper-based shift logs caused delayed anomaly escalation and inconsistent handover data across rotations.": "Les registres papier retardaient la remontée des anomalies et rendaient les relèves incohérentes.",
+       "Designed an offline-first Android app in Kotlin & Jetpack Compose with quick startup checklists, output logging, and instant shift summaries.": "Application Android hors ligne avec listes de démarrage, saisie de la production et résumés de poste instantanés.",
+       "Reduced shift handover reporting time by ~60% with structured, searchable digital logs.": "Temps de compte rendu de relève réduit d'environ 60 % grâce à des journaux numériques consultables.",
+       "Operations & Maintenance Suite": "Suite exploitation et maintenance",
+       "Role-based desktop application in Python & PySide6 for logs, downtime tracking, and PDF exports.": "Application desktop Python & PySide6 avec rôles, journaux, suivi des arrêts et exports PDF.",
+       "Maintenance teams needed a fast, zero-latency desktop tool capable of working offline on shop-floor PCs.": "La maintenance avait besoin d'un outil rapide fonctionnant hors ligne sur les PC d'atelier.",
+       "Engineered a modular Python/PySide6 suite backed by SQLite with dark/light modes and one-click CSV/PDF shift reporting.": "Suite modulaire Python/PySide6 sur SQLite, thèmes clair/sombre et rapports CSV/PDF en un clic.",
+       "Streamlined preventive maintenance tracking and unified machine history in a single interface.": "Maintenance préventive simplifiée et historique des machines réuni dans une seule interface.",
+       "3D Thermal-Stress FEA Frame Analysis": "Analyse thermomécanique 3D d'un châssis",
+       "Coupled finite-element evaluation comparing structural alloys and composites under thermal load.": "Étude couplée par éléments finis comparant alliages et composites sous charge thermique.",
+       "Identifying weight-saving frame materials without risking thermal deformation or stress concentrations.": "Trouver des matériaux plus légers sans risque de déformation thermique ni de concentration de contraintes.",
+       "Built 3D coupled thermal-structural FEA models evaluating peak stress, expansion, and safety factors across candidate alloys.": "Modèles 3D couplés évaluant contraintes maximales, dilatation et coefficients de sécurité.",
+       "Delivered a clear material trade matrix guiding optimal stiffness-to-weight selection before machining.": "Matrice de choix des matériaux claire pour optimiser le rapport rigidité/poids avant usinage.",
+       "ADIIMOS Visual Identity System": "Identité visuelle ADIIMOS",
+       "Minimalist triangular monogram, typography hierarchy, and monochrome web design system.": "Monogramme triangulaire minimaliste, hiérarchie typographique et design system monochrome.",
+       "Establishing an unmistakable brand mark legible at both favicon scale and large-format stage backdrops.": "Créer une marque lisible aussi bien en favicon qu'en fond de scène.",
+       "Crafted the geometric triangular \"A\" monogram paired with Inter typography and strict obsidian/white design tokens.": "Monogramme « A » triangulaire associé à la police Inter et à une palette obsidienne et blanc.",
+       "100% consistent visual identity across adiimos.com, documentation, and digital releases.": "Identité cohérente à 100 % sur adiimos.com, la documentation et les publications.",
+       "Live Stage & Lighting Concepts": "Concepts de scène et d'éclairage",
+       "Modular truss geometry, lighting lookbooks, and synchronized cue plans for live events.": "Structures modulaires, ambiances lumineuses et conduites synchronisées pour le spectacle vivant.",
+       "Live events require scalable stage layouts that maintain strong visual impact across varying venue sizes.": "Les événements exigent des scènes adaptables qui gardent leur impact dans toutes les salles.",
+       "Developed modular staging blocks pairing clean architectural trusses with high-contrast LED beam and wash cues.": "Modules de scène associant structures épurées et éclairages LED contrastés.",
+       "Ready-to-deploy production blueprints minimizing rigging complexity while maximizing visual presence.": "Plans prêts à l'emploi : montage simplifié et présence visuelle maximale.",
+       "Interactive Digital Media Releases": "Lancements numériques interactifs",
+       "Campaign teasers, editorial artwork, and ultra-fast static launch pages hosted on GitHub Pages.": "Teasers, visuels éditoriaux et pages de lancement ultrarapides sur GitHub Pages.",
+       "Modern launches need cohesive storytelling across social clips and responsive web hubs without heavy CMS bloat.": "Un lancement demande un récit cohérent entre réseaux sociaux et web, sans CMS lourd.",
+       "Combined custom visual direction with single-file interactive HTML launch pages deployed globally via HTTPS.": "Direction visuelle sur mesure et pages HTML interactives autonomes diffusées en HTTPS.",
+       "Instant page loads (<1s), zero hosting cost, and cohesive cross-platform launch aesthetics.": "Chargement instantané (<1 s), hébergement gratuit et esthétique cohérente.",
+       "Problem": "Problème",
+       "Solution": "Solution",
+       "Measurable Outcome": "Résultat mesurable",
+       "Tech Stack": "Technologies",
+       "Close": "Fermer",
+       "Discuss Similar Scope": "Discuter d'un projet similaire",
+       "Delivery Process": "Notre méthode",
+       "Four phases. Zero guesswork.": "Quatre phases. Zéro improvisation.",
+       "Discovery": "Cadrage",
+       "Architecture": "Architecture",
+       "Build & Test": "Réalisation et tests",
+       "Launch & Support": "Lancement et suivi",
+       "Scope constraints, operational KPIs, technical stack, and creative intent.": "Contraintes, indicateurs, technologies et intention créative.",
+       "System blueprint, UI wireframes, CAD concept, or stage direction deck.": "Plan du système, maquettes, concept CAO ou dossier de mise en scène.",
+       "Iterative coding, FEA validation, or visual rehearsal until zero friction remains.": "Développement itératif, validation FEA ou répétitions jusqu'à ce que tout soit fluide.",
+       "Clean production deployment, full documentation, and continuous support.": "Mise en production propre, documentation complète et suivi continu.",
+       "Technical brief, feasibility matrix, timeline breakdown, and success metrics.": "Brief technique, matrice de faisabilité, planning et critères de réussite.",
+       "System blueprint, UI wireframes, CAD concept, or modular stage layout deck.": "Plan du système, maquettes, concept CAO ou plans de scène modulaires.",
+       "Working prototype, FEA validation results, or rehearsed visual cue build.": "Prototype fonctionnel, résultats FEA ou conduite visuelle répétée.",
+       "Clean production deployment, full documentation, and handover support.": "Mise en production, documentation complète et passation.",
+       "Initiate Phase 01": "Démarrer la phase 01",
+       "Why ADIIMOS": "Pourquoi ADIIMOS",
+       "Standards & quality bar.": "Standards et exigence qualité.",
+       "STANDARD / 01": "STANDARD / 01",
+       "Precision": "Précision",
+       "Every load calculation, software state, and typographic grid is verified intentionally—built to perform reliably under real-world pressure.": "Chaque calcul de charge, état logiciel et grille typographique est vérifié pour rester fiable en conditions réelles.",
+       "Speed": "Rapidité",
+       "Lean direct execution with zero agency bloat. Fast iteration cycles move projects cleanly from initial brief to live deployment.": "Une exécution directe, sans lourdeur d'agence, avec des itérations rapides du brief à la mise en ligne.",
+       "Minimalist Craft": "Minimalisme",
+       "Clarity outlasts noise. We strip away unnecessary visual clutter so interfaces, hardware, and stage visuals speak immediately.": "La clarté avant tout : nous retirons le superflu pour que chaque interface, pièce ou visuel parle immédiatement.",
+       "Insights & Dispatches": "Actualités et notes",
+       "Notes from the group.": "Les notes du groupe.",
+       "Read dispatch →": "Lire la note →",
+       "DEC 2026 · ENGINEERING": "DÉC. 2026 · INGÉNIERIE",
+       "NOV 2026 · SIMULATION": "NOV. 2026 · SIMULATION",
+       "OCT 2026 · BRAND": "OCT. 2026 · MARQUE",
+       "Why offline-first matters on the factory floor": "Pourquoi le hors ligne compte en usine",
+       "Designing Android and desktop tools that never lose shift data when Wi-Fi drops.": "Des outils Android et desktop qui ne perdent aucune donnée quand le Wi-Fi coupe.",
+       "Industrial environments rarely guarantee uninterrupted connectivity. When a production line hits a snag, supervisors need logging tools that respond immediately—not loading spinners.": "Dans l'industrie, la connexion n'est jamais garantie. En cas d'incident, les superviseurs ont besoin d'outils qui répondent immédiatement.",
+       "At ADIIMOS Engineering, our mobile (Kotlin/Compose) and desktop (Python/PySide6) architectures treat local storage as the primary source of truth, syncing cleanly when connectivity returns.": "Chez ADIIMOS Engineering, nos architectures mobiles et desktop font du stockage local la référence et synchronisent au retour du réseau.",
+       "Using thermal-stress FEA before cutting metal": "L'analyse thermomécanique avant d'usiner",
+       "How early coupled simulations save fabrication iterations and optimize stiffness.": "Comment simuler tôt évite des itérations de fabrication et optimise la rigidité.",
+       "Physical prototyping is valuable, but testing every alloy and geometry variation in the shop is slow and expensive.": "Le prototypage est précieux, mais tester chaque alliage et géométrie en atelier est lent et coûteux.",
+       "Coupled thermal-structural FEA lets teams visualize stress hotspots and thermal expansion early, narrowing down to the right frame design before a single part is machined.": "L'analyse couplée révèle tôt les points chauds et la dilatation, avant d'usiner la moindre pièce.",
+       "Monochrome systems: clarity across web and stage": "Monochrome : la clarté du web à la scène",
+       "Building a sharp obsidian-and-white visual language that scales anywhere.": "Un langage visuel obsidienne et blanc qui s'adapte partout.",
+       "A strong identity does not rely on decorative clutter. When a triangular monogram works cleanly at 24px in a browser tab and 6 meters wide on a stage backdrop, you know the geometry is right.": "Une identité forte n'a pas besoin d'ornements : un monogramme lisible à 24 px comme à 6 mètres a la bonne géométrie.",
+       "High-contrast neutral palettes also ensure lighting cues, product photography, and UI elements always take center stage.": "Les palettes neutres contrastées laissent la vedette à la lumière, aux photos et à l'interface.",
+       "Frequently asked questions": "Questions fréquentes",
+       "What scope of projects does ADIIMOS Group handle?": "Quels types de projets prenez-vous en charge ?",
+       "We take on industrial engineering & FEA studies, custom Android/desktop software, minimalist brand identities, live stage concepts, and interactive web/media launches.": "Études d'ingénierie et FEA, logiciels Android et desktop, identités de marque, concepts de scène et lancements web.",
+       "What are typical delivery timelines?": "Quels sont les délais habituels ?",
+       "Brand identity and FEA studies typically ship in 1–3 weeks. Custom Android or desktop applications generally take 2–6 weeks depending on integrations and testing scope.": "Identité de marque et études FEA : 1 à 3 semaines. Applications Android ou desktop : 2 à 6 semaines selon les intégrations et les tests.",
+       "Do you collaborate remotely across time zones?": "Travaillez-vous à distance ?",
+       "Yes. Based in Oran, Algeria (CET), we work seamlessly with teams across Europe, North Africa, the Middle East, and worldwide.": "Oui. Basés à Oran (CET), nous travaillons avec des équipes en Europe, en Afrique du Nord, au Moyen-Orient et ailleurs.",
+       "Which technical stacks do you specialize in?": "Quelles sont vos technologies ?",
+       "For software: Kotlin, Jetpack Compose, Python, PySide6, SQLite, Tailwind CSS, and modern web standards. For engineering: CAD modeling and coupled thermal-stress FEA.": "Logiciel : Kotlin, Jetpack Compose, Python, PySide6, SQLite, Tailwind CSS et standards web. Ingénierie : CAO et analyse thermomécanique couplée.",
+       "Contact & Brief Builder": "Contact et brief",
+       "Start a project with ADIIMOS.": "Lancez un projet avec ADIIMOS.",
+       "Select your scope using the quick brief builder to auto-estimate timeline and pre-fill your message, or write directly to contact@adiimos.com.": "Choisissez vos besoins pour estimer le délai et préremplir votre message, ou écrivez à contact@adiimos.com.",
+       "Direct Email": "E-mail direct",
+       "Location & Timezone": "Lieu et fuseau horaire",
+       "Oran, Algeria · CET / Remote Worldwide": "Oran, Algérie · CET / À distance",
+       "Quick Project Brief Builder": "Brief projet express",
+       "Mobile / Desktop App": "Application mobile / desktop",
+       "Stage & Lighting": "Scène et éclairage",
+       "Digital Media Launch": "Lancement numérique",
+       "Copy Brief into Contact Form ↓": "Copier dans le formulaire ↓",
+       "Name": "Nom",
+       "Email": "E-mail",
+       "Division": "Pôle",
+       "Subject": "Objet",
+       "Message": "Message",
+       "Your full name": "Votre nom complet",
+       "you@company.com": "vous@entreprise.com",
+       "Project inquiry": "Demande de projet",
+       "Describe your objectives, technical requirements, and target launch date...": "Décrivez vos objectifs, vos besoins techniques et la date de lancement visée...",
+       "Both / Group Partnership": "Les deux / Partenariat groupe",
+       "Send Brief": "Envoyer le brief",
+       "Your email draft is ready": "Votre brouillon est prêt",
+       "If your email app did not open, use the button below, or copy the message and send it to contact@adiimos.com.": "Si votre messagerie ne s'est pas ouverte, utilisez le bouton ci-dessous ou copiez le message et envoyez-le à contact@adiimos.com.",
+       "Open in Email Client": "Ouvrir la messagerie",
+       "Copy message": "Copier le message",
+       "Message copied": "Message copié",
+       "Copy failed": "Échec de la copie",
+       "Select at least one scope chip first.": "Sélectionnez d'abord au moins un besoin.",
+       "Brief copied into contact form!": "Brief copié dans le formulaire !",
+       "Please complete all fields with a valid email and a message of at least 10 characters.": "Remplissez tous les champs avec un e-mail valide et un message d'au moins 10 caractères.",
+       "Project Brief": "Brief projet",
+       "Selected scope items": "Besoins sélectionnés",
+       "Estimated timeline": "Délai estimé",
+       "Additional details": "Précisions",
+       "Engineering & Entertainment Group — building industrial systems, custom software, and bold digital experiences.": "Groupe Ingénierie et Divertissement : systèmes industriels, logiciels sur mesure et expériences numériques audacieuses.",
+       "Oran, Algeria · CET · adiimos.com": "Oran, Algérie · CET · adiimos.com",
+       "Quick Links": "Liens rapides",
+       "Divisions": "Pôles",
+       "Contact & Legal": "Contact et mentions",
+       "All project showcases and brand assets are owned by ADIIMOS Group.": "Tous les projets présentés et éléments de marque appartiennent au groupe ADIIMOS.",
+       "ADIIMOS Engineering & Entertainment Group. All rights reserved.": "ADIIMOS Engineering & Entertainment Group. Tous droits réservés.",
+       "Hosted on GitHub Pages": "Hébergé sur GitHub Pages",
+       "Structure": "Structure",
+       "Division 01 · ADIIMOS Group": "Pôle 01 · Groupe ADIIMOS",
+       "Division 02 · ADIIMOS Group": "Pôle 02 · Groupe ADIIMOS",
+       "Practical industrial engineering, thermal-stress FEA, and modern mobile/desktop software built for reliability under real operational constraints.": "Ingénierie industrielle, analyse thermomécanique et logiciels modernes, fiables face aux contraintes réelles.",
+       "High-contrast creative direction, minimalist identity systems, modular live stagecraft, and fast interactive digital media launches.": "Direction créative contrastée, identités minimalistes, scénographie modulaire et lancements numériques rapides.",
+       "Services & Deliverables": "Services et livrables",
+       "Primary Tools": "Outils principaux",
+       "Contact Division": "Contacter le pôle",
+       "Android apps (Kotlin, Jetpack Compose, Room)": "Applications Android (Kotlin, Jetpack Compose, Room)",
+       "Desktop suites (Python, PySide6, SQLite)": "Suites desktop (Python, PySide6, SQLite)",
+       "3D CAD & coupled thermal-stress FEA": "CAO 3D et analyse thermomécanique couplée",
+       "Shift tracking & maintenance workflows": "Suivi des postes et maintenance",
+       "Geometric monograms & typography systems": "Monogrammes géométriques et typographie",
+       "Modular stage plots & lighting cue sheets": "Plans de scène et conduites lumière",
+       "Launch campaigns & motion assets": "Campagnes de lancement et animations",
+       "Static high-speed web experiences": "Sites statiques ultrarapides"
       };
-
       let currentLang = 'en';
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentLang = btn.dataset.lang;
-          document.documentElement.lang = currentLang;
-          const dict = i18n[currentLang];
-          document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (dict[key]) el.textContent = dict[key];
-          });
-          document.querySelectorAll('.lang-btn').forEach(b => {
-            const active = b.dataset.lang === currentLang;
-            b.classList.toggle('bg-obsidian', active);
-            b.classList.toggle('text-white', active);
-            b.classList.toggle('text-zinc-600', !active);
-          });
-          showToast(currentLang === 'fr' ? 'Langue : Français' : 'Language: English');
+      const originals = new WeakMap();
+      const ATTRS = ['placeholder', 'aria-label'];
+      function tr(text) {
+        if (currentLang !== 'fr') return text;
+        const key = text.replace(/\s+/g, ' ').trim();
+        let out = FR[key];
+        if (!out) {
+          let m;
+          if ((m = key.match(/^Est\. (.+) Weeks$/))) out = `Est. ${m[1]} semaines`;
+          else if ((m = key.match(/^(\d+–\d+) Weeks$/))) out = `${m[1]} semaines`;
+          else if ((m = key.match(/^PHASE (\d+) — DELIVERABLE$/))) out = `PHASE ${m[1]} — LIVRABLE`;
+        }
+        return out ? text.match(/^\s*/)[0] + out + text.match(/\s*$/)[0] : text;
+      }
+      function translatePage(root = document.body) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walker.nextNode())) {
+          if (n.parentElement.closest('script, style')) continue;
+          let rec = originals.get(n);
+          if (!rec || n.nodeValue !== rec.shown) rec = { en: n.nodeValue };
+          rec.shown = tr(rec.en);
+          originals.set(n, rec);
+          if (n.nodeValue !== rec.shown) n.nodeValue = rec.shown;
+        }
+        root.querySelectorAll('[placeholder], [aria-label]').forEach(el => ATTRS.forEach(at => {
+          if (!el.hasAttribute(at)) return;
+          const store = `data-en-${at}`;
+          if (!el.hasAttribute(store)) el.setAttribute(store, el.getAttribute(at));
+          el.setAttribute(at, tr(el.getAttribute(store)));
+        }));
+      }
+      function setLang(lang) {
+        currentLang = lang === 'fr' ? 'fr' : 'en';
+        document.documentElement.lang = currentLang;
+        translatePage();
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          const active = b.dataset.lang === currentLang;
+          b.classList.toggle('bg-obsidian', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-zinc-600', !active);
+          b.setAttribute('aria-pressed', active);
         });
-      });
+        try { localStorage.setItem('lang', currentLang); } catch (e) {}
+      }
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
+        setLang(btn.dataset.lang);
+        showToast(currentLang === 'fr' ? 'Langue : Français' : 'Language: English');
+      }));
 
       const projects = [
         {
@@ -1119,7 +1311,7 @@
           const darkBadge = p.cats.includes('entertainment') && !p.cats.includes('engineering');
           return `
             <article data-pid="${p.id}" tabindex="0" role="button"
-              class="project-card group cursor-pointer p-6 sm:p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian hover:shadow-md transition-all flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-obsidian">
+              class="project-card spot group cursor-pointer p-6 sm:p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian hover:shadow-md transition-all flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-obsidian">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-4">
                   <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${darkBadge ? 'bg-obsidian text-white' : 'bg-mist text-zinc-700 border border-zinc-200'}">${p.badge}</span>
@@ -1135,6 +1327,7 @@
             </article>
           `;
         }).join('');
+        translatePage(projectsGrid);
 
         projectsGrid.querySelectorAll('.project-card').forEach(card => {
           const open = () => openProjectModal(card.dataset.pid);
@@ -1194,7 +1387,7 @@
 
       document.getElementById('insights-grid').innerHTML = insights.map(i => `
         <article data-iid="${i.id}" tabindex="0" role="button"
-          class="insight-card cursor-pointer p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between focus:outline-none">
+          class="insight-card spot cursor-pointer p-7 rounded-2xl bg-white border border-zinc-200 hover:border-obsidian transition flex flex-col justify-between focus:outline-none">
           <div>
             <div class="text-[11px] font-mono text-zinc-400 mb-3">${i.date}</div>
             <h3 class="text-lg font-bold text-obsidian mb-2">${i.title}</h3>
@@ -1205,6 +1398,7 @@
       `).join('');
 
       document.querySelectorAll('.insight-card').forEach(card => {
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
         card.addEventListener('click', () => {
           const item = insights.find(x => x.id === card.dataset.iid);
           document.getElementById('im-meta').textContent = item.date;
@@ -1234,8 +1428,26 @@
       };
 
       let modalDiv = 'ADIIMOS Engineering';
-      function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
-      function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+      let lastFocus = null;
+      const background = document.querySelectorAll('header, main, footer, #back-to-top');
+      const setBackgroundInert = on => background.forEach(el => { el.inert = on; });
+      function openModal(id) {
+        const m = document.getElementById(id);
+        lastFocus = document.activeElement;
+        translatePage(m);
+        m.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setBackgroundInert(true);
+        requestAnimationFrame(() => m.querySelector('[data-close-modal]').focus());
+      }
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (!m.classList.contains('open')) return;
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+        setBackgroundInert(false);
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
+      }
 
       function openProjectModal(pid) {
         const p = projects.find(x => x.id === pid);
@@ -1296,6 +1508,7 @@
           });
           document.getElementById('step-detail-label').textContent = `PHASE 0${i + 1} — DELIVERABLE`;
           document.getElementById('step-detail-text').textContent = phaseNotes[i];
+          translatePage(document.getElementById('step-detail-label').parentElement);
         });
       });
 
@@ -1309,11 +1522,19 @@
       });
 
       const drawer = document.getElementById('mobile-drawer');
-      document.getElementById('mobile-menu-btn').addEventListener('click', () => { drawer.classList.remove('hidden'); document.body.style.overflow = 'hidden'; });
-      const closeDrawer = () => { drawer.classList.add('hidden'); document.body.style.overflow = ''; };
-      document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
-      document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
-      document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', closeDrawer));
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      function toggleDrawer(open) {
+        drawer.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+        setBackgroundInert(open);
+        if (open) document.getElementById('drawer-close-btn').focus();
+      }
+      menuBtn.addEventListener('click', () => toggleDrawer(true));
+      ['drawer-close-btn', 'drawer-backdrop'].forEach(id => document.getElementById(id).addEventListener('click', () => toggleDrawer(false)));
+      document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', () => toggleDrawer(false)));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.classList.contains('hidden')) { toggleDrawer(false); menuBtn.focus(); } });
+      window.matchMedia('(min-width: 1280px)').addEventListener('change', e => { if (e.matches && !drawer.classList.contains('hidden')) toggleDrawer(false); });
 
       const selectedScopes = new Map();
       const estTimeline = document.getElementById('est-timeline');
@@ -1331,7 +1552,7 @@
             chip.classList.remove('border-zinc-300', 'text-zinc-700');
           }
           const total = [...selectedScopes.values()].reduce((a, b) => a + b, 0);
-          estTimeline.textContent = total === 0 ? 'Est. 2–4 Weeks' : `Est. ${total}–${total + 2} Weeks`;
+          estTimeline.textContent = tr(total === 0 ? 'Est. 2–4 Weeks' : `Est. ${total}–${total + 2} Weeks`);
         });
       });
 
@@ -1340,9 +1561,9 @@
           showToast('Select at least one scope chip first.');
           return;
         }
-        const scopes = [...selectedScopes.keys()];
-        document.getElementById('cf-subject').value = `Project Brief: ${scopes.slice(0, 2).join(' + ')}`;
-        document.getElementById('cf-message').value = `Selected scope items:\n- ${scopes.join('\n- ')}\nEstimated timeline: ${estTimeline.textContent}\n\nAdditional details: `;
+        const scopes = [...selectedScopes.keys()].map(tr);
+        document.getElementById('cf-subject').value = `${tr('Project Brief')}: ${scopes.slice(0, 2).join(' + ')}`;
+        document.getElementById('cf-message').value = `${tr('Selected scope items')}:\n- ${scopes.join('\n- ')}\n${tr('Estimated timeline')}: ${estTimeline.textContent}\n\n${tr('Additional details')}: `;
         showToast('Brief copied into contact form!');
         document.getElementById('cf-name').focus();
       });
@@ -1361,7 +1582,7 @@
         const message = document.getElementById('cf-message').value.trim();
 
         if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !subject || message.length < 10) {
-          err.textContent = 'Please complete all fields with a valid email and a message of at least 10 characters.';
+          err.textContent = tr('Please complete all fields with a valid email and a message of at least 10 characters.');
           err.classList.remove('hidden');
           return;
         }
@@ -1369,7 +1590,9 @@
         const body = `Name: ${name}\nEmail: ${email}\nDivision: ${division}\n\n${message}`;
         document.getElementById('mailto-launch').href = `mailto:contact@adiimos.com?subject=${encodeURIComponent(`[${division}] ${subject}`)}&body=${encodeURIComponent(body)}`;
         ok.classList.remove('hidden');
-        showToast('Brief validated & ready to send!');
+        const link = document.getElementById('mailto-launch');
+        document.getElementById('copy-msg-btn').onclick = () => navigator.clipboard.writeText(`${subject}\n\n${body}`).then(() => showToast('Message copied'), () => showToast('Copy failed'));
+        link.click();
       });
 
       // 120fps rAF-throttled passive scroll handler
@@ -1385,6 +1608,8 @@
         requestAnimationFrame(() => {
           const y = window.scrollY;
           header.classList.toggle('shadow-sm', y > 16);
+          const max = document.documentElement.scrollHeight - innerHeight;
+          document.getElementById('progress').style.transform = `scaleX(${max > 0 ? y / max : 0})`;
           const showTop = y > 500;
           backToTop.classList.toggle('opacity-0', !showTop);
           backToTop.classList.toggle('pointer-events-none', !showTop);
@@ -1400,6 +1625,14 @@
         });
       }, { passive: true });
 
+      document.addEventListener('pointermove', e => {
+        const card = e.target.closest('.spot');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - r.left}px`);
+        card.style.setProperty('--y', `${e.clientY - r.top}px`);
+      }, { passive: true });
+
       backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
       const revealObs = new IntersectionObserver((entries, obs) => {
@@ -1412,6 +1645,7 @@
       const counterObs = new IntersectionObserver((entries, obs) => {
         entries.forEach(en => {
           if (!en.isIntersecting) return;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) { obs.unobserve(en.target); return; }
           const el = en.target;
           const target = Number(el.dataset.target);
           const start = performance.now();
@@ -1425,6 +1659,10 @@
         });
       }, { threshold: 0.5 });
       document.querySelectorAll('.counter').forEach(c => counterObs.observe(c));
+
+      let saved;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      setLang(saved || (navigator.language.startsWith('fr') ? 'fr' : 'en'));
     });
   </script>
 </body>
